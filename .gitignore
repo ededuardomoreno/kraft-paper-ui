@@ -2,3 +2,6 @@
 *.fig
 __pycache__/
 docs/evidence/
+.vercel
+node_modules/
+dist/
