@@ -123,6 +123,8 @@ kbd {
 .docs-component-card:hover { background: #faf9f6; border-color: rgba(0, 0, 0, 0.16); }
 .docs-component-card strong { font-size: .95rem; font-weight: 700; color: var(--docs-ink); }
 .docs-component-card span { font-size: .84rem; color: var(--docs-muted); line-height: 1.45; }
+.docs-platform-grid .docs-component-card span { opacity: 0; max-height: 0; overflow: hidden; transition: opacity 180ms ease, max-height 200ms ease; }
+.docs-platform-grid .docs-component-card:is(:hover, :focus-within) span { opacity: 1; max-height: 120px; }
 .docs-search-dialog { width: min(520px, calc(100% - 24px)); padding: 20px; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 20px; background: var(--docs-paper); color: var(--docs-ink); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16) }
 .docs-search-dialog::backdrop { background: var(--kp-color-black-48) }
 .docs-search-dialog form { margin-bottom: 12px; display: flex; align-items: end; gap: 8px }
