@@ -26,18 +26,20 @@
 <a href="catalog.html"><strong>Browse components</strong><span>Try form controls, navigation, and overlays.</span></a>
 </div>
 <section id="install"><h2>Installation</h2>
-<p>Clone the repository from GitHub to get the foundations, primitives, and components:</p>
+<p>Install <code>kraft-paper-ui</code> from npm:</p>
 <div class="docs-code">
 <div class="docs-code-bar"><span>Terminal</span><button type="button" data-copy hidden>Copy</button></div>
-<pre><code>git clone https://github.com/ededuardomoreno/kraft-paper-ui.git</code></pre>
+<pre><code>npm install kraft-paper-ui</code></pre>
 </div>
-<p>Then include the stylesheets and optional helper script in your HTML:</p>
+<p>Import the stylesheet once in your app entry, then use any component:</p>
 <div class="docs-code">
-<div class="docs-code-bar"><span>HTML</span><button type="button" data-copy hidden>Copy</button></div>
-<pre><code>&lt;link rel="stylesheet" href="foundations/foundations.css"&gt;
-&lt;link rel="stylesheet" href="web/primitives.css"&gt;
-&lt;link rel="stylesheet" href="web/components.css"&gt;
-&lt;script src="web/components.js" defer&gt;&lt;/script&gt;</code></pre>
+<div class="docs-code-bar"><span>TSX</span><button type="button" data-copy hidden>Copy</button></div>
+<pre><code>import 'kraft-paper-ui/styles.css';
+import { Button } from 'kraft-paper-ui';
+
+export function App() {
+  return &lt;Button&gt;Continue&lt;/Button&gt;;
+}</code></pre>
 </div>
 <p><a href="quickstart.html" class="kp-link">Run the quickstart →</a></p>
 </section>
