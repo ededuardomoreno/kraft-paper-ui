@@ -65,23 +65,23 @@ export function App() {
 </section>
 <section id="implementation"><h2>Implement a component</h2>
 <ol>
-<li>Choose the example in the catalog. Check its matching Figma node and open cases in the coverage matrix.</li>
-<li>Use native markup with visible input labels and accessible names on icon buttons. Load foundation styles before primitive styles. Load <code>components.css</code> last for catalog examples.</li>
-<li>Use <code>primitives.js</code> for managed async actions, field feedback, or mixed checkbox groups. Use <code>components.js</code> for catalog interactions such as pagination. Keep app data, localization, and persistence in your app.</li>
-<li>Verify focus, errors, layout, and announcements in your host. The examples use local font availability.</li>
+<li>Choose the component in the <a href="catalog.html">catalog</a> and copy the TSX or HTML snippet from its example.</li>
+<li>Import <code>kraft-paper-ui/styles.css</code> once at your app root (or load <code>foundations.css</code>, <code>primitives.css</code>, and <code>components.css</code> in that order).</li>
+<li>Use native markup with visible input labels and accessible names on icon buttons. Keep app data, localization, and persistence in your host application.</li>
+<li>Verify focus, error states, reduced-motion preferences, and screen-reader announcements in your app.</li>
 </ol>
-<p><a href="index.html">Try the full form</a> · <a href="../docs/m2/web.md">Read the primitive integration notes</a></p>
+<p><a href="index.html" class="kp-link">Try the full form →</a></p>
 </section>
 <section id="structure"><h2>Project structure</h2>
 <div class="cards">
-<div class="card"><h3><code>foundations/</code></h3><p>Generated CSS and JSON tokens for color, type, and geometry. JSON retains source metadata and supports other platforms.</p></div>
-<div class="card"><h3><code>web/</code></h3><p>Primitive and component styles, optional browser helpers, runnable examples, and this guide.</p></div>
-<div class="card"><h3><code>docs/</code></h3><p>Component specifications, Figma source IDs, coverage, architectural decisions, and acceptance cases.</p></div>
-<div class="card"><h3><code>scripts/</code> and <code>tests/</code></h3><p>Foundation generation, browser checks, and behavior tests. Consumers can use the generated files directly.</p></div>
+<div class="card"><h3><code>foundations/</code></h3><p>Generated CSS and JSON design tokens for color, typography, spacing, and geometry across platforms.</p></div>
+<div class="card"><h3><code>src/</code></h3><p>Typed React components (TypeScript + JSX) exported from the <code>kraft-paper-ui</code> npm package.</p></div>
+<div class="card"><h3><code>web/</code></h3><p>Primitive and component stylesheets, interactive documentation, and framework setup guides.</p></div>
+<div class="card"><h3><code>tests/</code></h3><p>Automated foundation token checks and interaction behavior tests.</p></div>
 </div></section>
 <section id="coverage"><h2>Coverage and release status</h2>
-<p>The catalog has examples from 22 of 23 Figma categories. The coverage matrix lists source nodes and outstanding variants, including date ranges and grouped actions. This guide documents the current local-copy workflow. Package name, license, and distribution are pending.</p>
-<p><a href="../docs/m3.md">Read the coverage matrix</a> · <a href="../docs/roadmap.md">See the roadmap</a></p>
+<p><strong>Kraft Paper UI <code>v0.2.0</code></strong> is published under the MIT License on npm and includes 41 documented web components, 28 typed React components with auto-generated API tables, and setup guides for Next.js, Vite, iOS (SwiftUI), and Android (Compose).</p>
+<p><a href="catalog.html" class="kp-link">Browse all components →</a> · <a href="https://www.npmjs.com/package/kraft-paper-ui" target="_blank" rel="noopener" class="kp-link">View on npm →</a> · <a href="https://github.com/ededuardomoreno/kraft-paper-ui" target="_blank" rel="noopener" class="kp-link">GitHub repository →</a></p>
 </section>
 </main><aside class="docs-outline"><nav aria-label="On this page"><p>On this page</p><a href="#install">Installation</a><a href="#implementation">Implement a component</a><a href="#structure">Project structure</a><a href="#coverage">Coverage and release status</a></nav></aside></div>
 <script src="docs.js?v=20261218-v020" defer></script>

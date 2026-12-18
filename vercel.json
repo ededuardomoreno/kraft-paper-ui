@@ -1,6 +1,6 @@
 {
-  "buildCommand": "",
-  "outputDirectory": ".",
+  "buildCommand": "rm -rf public && mkdir -p public && cp -r web foundations public/",
+  "outputDirectory": "public",
   "redirects": [
     { "source": "/", "destination": "/web/guide.html", "permanent": false }
   ]
