@@ -81,6 +81,12 @@
   box-shadow: 0 0 0 3px #ffe0e0;
 }
 .kp-choice {
+  --kp-choice-size: 16px;
+  --kp-choice-radius: calc(1px * var(--kp-radius-border-radius-6));
+  --kp-choice-stroke: 2px;
+  --kp-choice-check-w: 9px;
+  --kp-choice-check-h: 5px;
+  --kp-choice-dot: 8px;
   display: flex;
   align-items: flex-start;
   gap: 11px;
@@ -88,15 +94,33 @@
   line-height: 1.5rem;
   cursor: pointer;
 }
+.kp-choice[data-size="sm"] {
+  --kp-choice-size: 14px;
+  --kp-choice-radius: 5px;
+  --kp-choice-stroke: 1.75px;
+  --kp-choice-check-w: 7px;
+  --kp-choice-check-h: 4px;
+  --kp-choice-dot: 6px;
+  gap: 9px;
+}
+.kp-choice[data-size="lg"] {
+  --kp-choice-size: 20px;
+  --kp-choice-radius: 7px;
+  --kp-choice-stroke: 2px;
+  --kp-choice-check-w: 11px;
+  --kp-choice-check-h: 6px;
+  --kp-choice-dot: 10px;
+  gap: 12px;
+}
 .kp-choice input {
   appearance: none;
   flex: none;
   box-sizing: content-box;
-  width: 16px;
-  height: 16px;
+  width: var(--kp-choice-size);
+  height: var(--kp-choice-size);
   margin: 2px;
-  border: 2px solid var(--kp-outline-med-em, rgba(0, 0, 0, 0.22));
-  border-radius: calc(1px * var(--kp-radius-border-radius-6));
+  border: var(--kp-choice-stroke) solid var(--kp-outline-med-em, rgba(0, 0, 0, 0.22));
+  border-radius: var(--kp-choice-radius);
   corner-shape: squircle;
   background: var(--kp-surface-surface-0);
   cursor: inherit;
@@ -110,8 +134,8 @@
 }
 .kp-choice input:checked::before {
   content: "";
-  width: 9px;
-  height: 5px;
+  width: var(--kp-choice-check-w);
+  height: var(--kp-choice-check-h);
   border: solid var(--kp-surface-white);
   border-width: 0 0 2px 2px;
   transform: translateY(-1px) rotate(-45deg);
@@ -227,8 +251,66 @@
   transform: rotate(45deg);
   pointer-events: none;
 }
-.kp-filled-select:has(select:focus-visible) { outline: 2px solid var(--kp-focus-color, var(--kp-outline-primary-high-em, #c98a3b)); outline-offset: 3px; }
+.kp-filled-select:has(select:focus-visible) {
+  outline: none;
+  background: var(--kp-surface-surface-0);
+  box-shadow: 0 0 0 1.5px var(--kp-outline-primary-med-em),
+              0 0 0 5px var(--kp-surface-primary-accent-1),
+              0 6px 16px -6px rgba(0, 0, 0, 0.08);
+}
 .kp-filled-select select:focus-visible { outline: none; }
+.kp-filled-select:not(:has(.kp-filled-select-icon)) { grid-template-columns: minmax(0, 1fr); }
+.kp-filled-select:not(:has(.kp-filled-select-icon)) select { grid-column: 1; }
+.kp-filled-select[data-variant="surface"] {
+  background: var(--kp-surface-surface-0);
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.kp-filled-select[data-variant="surface"]:hover:not(:has(select:disabled)) {
+  background: var(--kp-surface-surface-1);
+}
+.kp-filled-select[data-variant="soft"] {
+  background: var(--kp-surface-primary-accent-1);
+}
+.kp-filled-select[data-variant="soft"]:hover:not(:has(select:disabled)) {
+  background: var(--kp-surface-primary-accent-2);
+}
+.kp-filled-select[data-size="sm"] {
+  padding: 7px 12px 6px;
+  border-radius: calc(1px * var(--kp-radius-border-radius-12));
+  font-size: .75rem;
+}
+.kp-filled-select[data-size="sm"] select {
+  min-height: 28px;
+  font-size: .875rem;
+}
+.kp-filled-select[data-size="sm"]::after {
+  inset: auto 14px 16px auto;
+  inline-size: 6px;
+  block-size: 6px;
+}
+.kp-filled-select:has(select[aria-invalid="true"]) {
+  background: var(--kp-surface-danger-accent-1);
+  box-shadow: 0 0 0 1.5px var(--kp-outline-danger-med-em);
+}
+.kp-filled-select:has(select[aria-invalid="true"]) label {
+  color: var(--kp-text-danger-em);
+}
+.kp-filled-select:has(select:disabled) {
+  background: var(--kp-surface-disabled-low-em);
+  color: var(--kp-text-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.kp-filled-select select:disabled { cursor: not-allowed; }
+.kp-filled-select[data-size="lg"] {
+  padding: 12px 18px 10px;
+  border-radius: calc(1px * var(--kp-radius-border-radius-16));
+  corner-shape: squircle;
+}
+.kp-filled-select[data-size="lg"] select {
+  min-height: 38px;
+  font-size: 1.0625rem;
+}
 @supports (appearance: base-select) {
   .kp-filled-select select,
   .kp-filled-select select::picker(select) {
@@ -251,6 +333,93 @@
   .kp-filled-select select option:hover,
   .kp-filled-select select option:checked {
     background: var(--kp-surface-surface-2);
+  }
+}
+.kp-floating-field {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  width: min(360px, 100%);
+  font-family: "Roboto Flex", system-ui, sans-serif;
+}
+.kp-floating-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 60px;
+  padding: 25px 16px 9px;
+  font: 600 1rem/1.35 "Roboto Flex", system-ui, sans-serif;
+  color: var(--kp-text-high-em);
+  background: var(--kp-surface-surface-2);
+  border: 0;
+  border-radius: calc(1px * var(--kp-radius-border-radius-16));
+  corner-shape: squircle;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 160ms ease;
+}
+.kp-floating-field input:hover:not(:disabled):not(:focus):not([aria-invalid="true"]) {
+  background: var(--kp-surface-surface-3);
+}
+.kp-floating-field input:focus {
+  outline: none;
+  background: var(--kp-surface-surface-0);
+  box-shadow: 0 0 0 1.5px var(--kp-outline-primary-med-em),
+              0 0 0 5px var(--kp-surface-primary-accent-1),
+              0 6px 16px -6px rgba(0, 0, 0, 0.08);
+}
+.kp-floating-field input[aria-invalid="true"] {
+  background: var(--kp-surface-danger-accent-1);
+  box-shadow: 0 0 0 1.5px var(--kp-outline-danger-med-em),
+              0 0 0 4px var(--kp-surface-danger-accent-1);
+}
+.kp-floating-field input:disabled {
+  background: var(--kp-surface-disabled-low-em);
+  color: var(--kp-text-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.kp-floating-field label {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 30px;
+  transform: translateY(-50%);
+  font: 500 .9375rem/1 "Roboto Flex", system-ui, sans-serif;
+  color: var(--kp-text-low-em);
+  pointer-events: none;
+  transform-origin: left center;
+  transition: top 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              font-size 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              font-weight 160ms ease,
+              color 160ms ease;
+}
+.kp-floating-field:has(input:focus) label,
+.kp-floating-field:has(input:not(:placeholder-shown)) label {
+  top: 11px;
+  transform: translateY(0);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--kp-text-med-em);
+}
+.kp-floating-field:has(input:focus) label {
+  color: var(--kp-text-high-em);
+}
+.kp-floating-field:has(input[aria-invalid="true"]) label {
+  color: var(--kp-text-danger-em);
+}
+.kp-floating-field:has(input:disabled) label {
+  color: var(--kp-text-disabled);
+}
+.kp-floating-field .kp-hint,
+.kp-floating-field .kp-error {
+  padding-inline: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kp-floating-field input,
+  .kp-floating-field label {
+    transition: none;
   }
 }
 @media (forced-colors: active) {

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kraft Paper UI · Android (Compose)</title>
+<link rel="stylesheet" href="../foundations/foundations.css">
+<link rel="stylesheet" href="guide.css?v=20261218-docs-api">
+<a class="docs-skip" href="#start">Skip to content</a>
+<header class="docs-header"><a class="docs-brand" href="guide.html"><span class="docs-mark" aria-hidden="true"></span>Kraft Paper UI</a><nav aria-label="Main navigation"><a href="guide.html" aria-current="page">Get started</a><a href="catalog.html">Components</a><a href="foundations.html">Foundations</a></nav></header>
+<div class="docs-layout">
+  <aside class="docs-sidebar"><nav aria-label="Documentation"><p>Get started</p><a href="guide.html">Introduction</a><a href="guide.html#install">Installation</a><p class="docs-sidebar-section">Installation guides</p><a href="nextjs.html">Next.js (App Router)</a><a href="vite.html">Vite</a><a href="ios.html">iOS (SwiftUI)</a><a href="android.html" aria-current="page">Android (Compose)</a><p>Design</p><a href="foundations.html">Foundation tokens</a></nav></aside>
+  <main id="start" class="docs-main"><div class="docs-intro"><div class="docs-crumb"><a href="guide.html#install">Installation</a> <span aria-hidden="true">/</span> Android</div><h1>Android (Compose)</h1><p>Map Kraft Paper foundations into a native Jetpack Compose app.</p></div>
+    <div class="docs-notice"><strong>Native support status</strong> This pilot does not ship a Jetpack Compose component package. It provides shared token data for an app-owned native adapter.</div>
+    <section><h2>Use the shared foundations</h2><ol><li>Add <code>foundations/foundations.json</code> to your app as a versioned resource.</li><li>Resolve token references using their IDs, then map sRGB color channels and alpha into Compose colors.</li><li>Create an app-owned adapter for typography and geometry. The token export does not assign native dp or sp units to radius and type values, so validate conversions against the source designs.</li><li>Use Compose controls for native interaction and accessibility; match their appearance to the shared token values.</li></ol><p>Fonts are not bundled. Confirm the approved font files and test text scaling, touch targets, and TalkBack on device.</p></section>
+    <p><a href="guide.html#install" class="kp-link">← All installation guides</a></p>
+  </main><aside class="docs-outline"><nav aria-label="On this page"><p>On this page</p><a href="#start">Android setup</a></nav></aside>
+</div><script src="docs.js?v=20261218-v020" defer></script>
+</html>

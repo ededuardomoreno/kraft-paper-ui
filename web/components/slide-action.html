@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kraft Paper UI · Slide button</title><link rel="stylesheet" href="../../foundations/foundations.css"><link rel="stylesheet" href="../primitives.css?v=20261218-slide"><link rel="stylesheet" href="../components.css?v=20261218-spotlight-docs"><link rel="stylesheet" href="../guide.css?v=20261218-docs-api"><a class="docs-skip" href="#start">Skip to content</a><header class="docs-header"><a class="docs-brand" href="../guide.html"><span class="docs-mark" aria-hidden="true"></span>Kraft Paper UI</a><nav aria-label="Main navigation"><a href="../guide.html">Get started</a><a href="../catalog.html" aria-current="page">Components</a><a href="../foundations.html">Foundations</a></nav><button class="docs-search" type="button" data-search-open hidden>Search docs <kbd>Ctrl / ⌘ K</kbd></button></header><div class="docs-layout"><aside class="docs-sidebar"><nav aria-label="Documentation"><p>Get started</p><a href="../guide.html">Introduction</a><a href="../guide.html#install">Installation</a><a href="../guide.html#implementation">Implement a component</a><a href="../guide.html#structure">Project structure</a><a href="../guide.html#coverage">Coverage and release status</a><p class="docs-sidebar-section">Overview</p><a href="button.html">Button</a><a href="icon-button.html">Icon button</a><a href="slide-action.html" aria-current="page">Slide button</a><a href="text-input.html">Text input</a><a href="floating-input.html">Floating input</a><a href="otp.html">OTP input</a><a href="select.html">Select</a><a href="multiselect.html">Multiselect</a><a href="textarea.html">Text area</a><a href="checkbox.html">Checkbox</a><a href="radio.html">Radio</a><a href="switch.html">Toggle switch</a><a href="segmented-control.html">Segmented control</a><a href="date-picker.html">Date picker</a><a href="chips.html">Chips</a><a href="avatar.html">Avatar</a><a href="org-switcher.html">Switcher</a><a href="tag-status.html">Tag and status</a><a href="rolling-number.html">Rolling number</a><a href="drop-menu.html">Drop menu</a><a href="section-links.html">Section links</a><a href="dock.html">Dock</a><a href="pagination.html">Pagination</a><a href="alerts.html">Alerts</a><a href="banner.html">Banner</a><a href="poptart.html">Poptart</a><a href="tooltip.html">Tooltip</a><a href="popover-dialog.html">Popover dialog</a><a href="modal-toast.html">Modal and toast</a><a href="spotlight.html">Spotlight</a><a href="accordion.html">Accordion</a><a href="tabs.html">Tabs</a><a href="table.html">Table</a><a href="bottom-sheet.html">Bottom sheet</a><a href="card.html">Card</a><a href="feedback.html">Feedback</a><a href="timeline.html">Timeline</a><a href="vote-note.html">Vote note</a><a href="map-polygon.html">Map polygon</a><p>Design</p><a href="../foundations.html">Foundation tokens</a></nav></aside><main id="start" class="docs-main"><div class="docs-intro"><div class="docs-crumb"><a href="../catalog.html">Components</a> <span aria-hidden="true">/</span> Slide button</div><h1>Slide button</h1><p>High-intent swipe-to-confirm pill with pointer drag physics, progressive fill, and keyboard activation.</p></div><section id="example"><div class="docs-component-heading"><h2>Example</h2></div><div class="docs-specimen"><div class="docs-stage"><div class="kp-stack" style="width:min(380px,100%)"><div class="kp-slide-action" id="demo-slide"><span class="kp-slide-fill" aria-hidden="true"></span><button type="button" class="kp-slide-thumb" aria-label="Go online"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg></button><span class="kp-slide-copy"><strong>Go online</strong><small>Slide to start accepting deliveries</small></span></div><output id="demo-slide-status" class="kp-hint">Drag the thumb right or press Enter on it. Click the thumb again once online to reset.</output></div></div></div><details class="docs-source"><summary>View implementation</summary><div class="docs-code"><div class="docs-code-bar"><span>TSX</span><button type="button" data-copy hidden>Copy</button></div><pre><code>import { SlideAction } from 'kraft-paper-ui';
+
+export function Demo() {
+  return (
+    &lt;SlideAction
+      label="Go online"
+      hint="Slide to start accepting deliveries"
+      completeLabel="Online"
+      completeHint="Accepting deliveries"
+      onComplete={() =&gt; console.log('Online!')}
+    /&gt;
+  );
+}</code></pre></div><div class="docs-code"><div class="docs-code-bar"><span>HTML</span><button type="button" data-copy hidden>Copy</button></div><pre><code>&lt;div class="kp-slide-action" id="go-online"&gt;
+  &lt;span class="kp-slide-fill" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;button type="button" class="kp-slide-thumb" aria-label="Go online"&gt;...&lt;/button&gt;
+  &lt;span class="kp-slide-copy"&gt;
+    &lt;strong&gt;Go online&lt;/strong&gt;
+    &lt;small&gt;Slide to start accepting deliveries&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre></div></details></section><p><a href="../catalog.html" class="kp-link">← All components</a></p></main><aside class="docs-outline"><nav aria-label="On this page"><p>On this page</p><a href="#example">Example</a></nav></aside></div><script src="../components.js?v=20261218-slide"></script><script src="../docs.js?v=20261218-v020" defer></script><script>
+(() => {
+  const status = document.getElementById('demo-slide-status');
+  window.KraftPaperExamples.slideAction(document.getElementById('demo-slide'), {
+    label: 'Go online',
+    hint: 'Slide to start accepting deliveries',
+    completeLabel: 'Online',
+    completeHint: 'Tap handle to go offline',
+    onComplete: () => { status.textContent = 'Status: Online — accepting deliveries.'; },
+    onReset: () => { status.textContent = 'Status: Offline — slide right to go online.'; },
+  });
+})();
+</script></html>

@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kraft Paper UI · Switcher</title><link rel="stylesheet" href="../../foundations/foundations.css"><link rel="stylesheet" href="../primitives.css?v=20261218-switcher-menu"><link rel="stylesheet" href="../components.css?v=20261218-spotlight-docs"><link rel="stylesheet" href="../guide.css?v=20261218-docs-api"><a class="docs-skip" href="#start">Skip to content</a><header class="docs-header"><a class="docs-brand" href="../guide.html"><span class="docs-mark" aria-hidden="true"></span>Kraft Paper UI</a><nav aria-label="Main navigation"><a href="../guide.html">Get started</a><a href="../catalog.html" aria-current="page">Components</a><a href="../foundations.html">Foundations</a></nav><button class="docs-search" type="button" data-search-open hidden>Search docs <kbd>Ctrl / ⌘ K</kbd></button></header><div class="docs-layout"><aside class="docs-sidebar"><nav aria-label="Documentation"><p>Get started</p><a href="../guide.html">Introduction</a><a href="../guide.html#install">Installation</a><a href="../guide.html#implementation">Implement a component</a><a href="../guide.html#structure">Project structure</a><a href="../guide.html#coverage">Coverage and release status</a><p class="docs-sidebar-section">Overview</p><a href="button.html">Button</a><a href="icon-button.html">Icon button</a><a href="slide-action.html">Slide button</a><a href="expiring-button.html">Expiring button</a><a href="toolbar.html">Toolbar</a><a href="text-input.html">Text input</a><a href="floating-input.html">Floating input</a><a href="otp.html">OTP input</a><a href="select.html">Select</a><a href="multiselect.html">Multiselect</a><a href="textarea.html">Text area</a><a href="checkbox.html">Checkbox</a><a href="radio.html">Radio</a><a href="switch.html">Toggle switch</a><a href="segmented-control.html">Segmented control</a><a href="date-picker.html">Date picker</a><a href="chips.html">Chips</a><a href="avatar.html">Avatar</a><a href="org-switcher.html" aria-current="page">Switcher</a><a href="tag-status.html">Tag and status</a><a href="rolling-number.html">Rolling number</a><a href="drop-menu.html">Drop menu</a><a href="section-links.html">Section links</a><a href="dock.html">Dock</a><a href="pagination.html">Pagination</a><a href="alerts.html">Alerts</a><a href="banner.html">Banner</a><a href="poptart.html">Poptart</a><a href="tooltip.html">Tooltip</a><a href="popover-dialog.html">Popover dialog</a><a href="modal-toast.html">Modal and toast</a><a href="spotlight.html">Spotlight</a><a href="accordion.html">Accordion</a><a href="tabs.html">Tabs</a><a href="table.html">Table</a><a href="bottom-sheet.html">Bottom sheet</a><a href="card.html">Card</a><a href="feedback.html">Feedback</a><a href="timeline.html">Timeline</a><a href="vote-note.html">Vote note</a><a href="map-polygon.html">Map polygon</a><p>Design</p><a href="../foundations.html">Foundation tokens</a></nav></aside><main id="start" class="docs-main"><div class="docs-intro"><div class="docs-crumb"><a href="../catalog.html">Components</a> <span aria-hidden="true">/</span> Switcher</div><h1>Switcher</h1><p>Compact trigger pill paired with a bottom sheet list to switch between organizations, menus, or views.</p></div><section id="example"><div class="docs-component-heading"><h2>Organization switcher</h2></div><div class="docs-specimen"><div class="docs-stage"><div class="kp-stack">
+  <div>
+    <button type="button" class="kp-org-trigger" id="os-trigger" aria-haspopup="listbox" aria-expanded="false">
+      <span class="kp-org-avatar" data-size="sm" data-selected="true"><span class="kp-org-avatar-frame" id="os-trigger-frame" style="background:var(--kp-surface-success-accent-1);color:var(--kp-color-success-800,#1b5e20)">SN</span><span class="kp-org-avatar-badge">ORG</span></span>
+      <span id="os-trigger-label">Sustainable NYC</span>
+      <svg class="kp-org-trigger-caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,48,88H208a8,8,0,0,1,5.66,13.66Z"/></svg>
+    </button>
+  </div>
+  <output id="os-status" class="kp-hint">Click the trigger pill to open the bottom sheet switcher.</output>
+</div></div></div><dialog id="os-sheet" class="kp-sheet kp-org-sheet"><div class="kp-sheet-handle" aria-hidden="true"></div><div class="kp-org-list" role="listbox" aria-label="Organizations" id="os-list"></div><button type="button" class="kp-org-add" id="os-add"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm40,112H136v32a8,8,0,0,1-16,0V136H88a8,8,0,0,1,0-16h32V88a8,8,0,0,1,16,0v32h32a8,8,0,0,1,0,16Z"/></svg>Add organization</button></dialog><details class="docs-source"><summary>View implementation</summary><div class="docs-code"><div class="docs-code-bar"><span>TSX</span><button type="button" data-copy hidden>Copy</button></div><pre><code>import { useState } from 'react';
+import { Switcher } from 'kraft-paper-ui';
+
+export function Demo() {
+  const [org, setOrg] = useState('nyc');
+  return (
+    &lt;Switcher
+      value={org}
+      onChange={setOrg}
+      organizations={[
+        { id: 'nyc', name: 'Sustainable NYC', avatar: 'SN' },
+        { id: 'bos', name: 'BOS Pescatarian', avatar: 'BP' },
+      ]}
+      onAdd={() =&gt; {}}
+    /&gt;
+  );
+}</code></pre></div><div class="docs-code"><div class="docs-code-bar"><span>HTML</span><button type="button" data-copy hidden>Copy</button></div><pre><code>&lt;button type="button" class="kp-org-trigger" aria-haspopup="listbox" aria-expanded="false"&gt;
+  &lt;span class="kp-org-avatar" data-size="sm" data-selected="true"&gt;
+    &lt;span class="kp-org-avatar-frame"&gt;SN&lt;/span&gt;
+    &lt;span class="kp-org-avatar-badge"&gt;ORG&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span&gt;Sustainable NYC&lt;/span&gt;
+&lt;/button&gt;</code></pre></div></details></section><section id="menu"><div class="docs-component-heading"><h2>Menu switcher (title + subtitle)</h2></div><div class="docs-specimen"><div class="docs-stage"><div class="kp-stack"><div><button type="button" class="kp-org-trigger" data-variant="stacked" id="ms-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="kp-org-trigger-text"><span id="ms-title">All Day Menu</span><small id="ms-sub">Available until 9:00 PM</small></span><svg class="kp-org-trigger-caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,48,88H208a8,8,0,0,1,5.66,13.66Z"/></svg></button></div></div></div></div><dialog id="ms-sheet" class="kp-sheet kp-org-sheet"><div class="kp-sheet-handle" aria-hidden="true"></div><div class="kp-org-list" role="listbox" aria-label="Menus" id="ms-list"></div></dialog><details class="docs-source"><summary>View menu switcher TSX</summary><div class="docs-code"><div class="docs-code-bar"><span>TSX</span><button type="button" data-copy hidden>Copy</button></div><pre><code>&lt;Switcher
+  value={menu}
+  onChange={setMenu}
+  organizations={[
+    { id: 'all-day', name: 'All Day Menu', description: 'Available until 9:00 PM' },
+    { id: 'breakfast', name: 'Breakfast Menu', description: '6:00 AM – 11:00 AM' },
+  ]}
+/&gt;</code></pre></div></details></section><p><a href="../catalog.html" class="kp-link">← All components</a></p></main><aside class="docs-outline"><nav aria-label="On this page"><p>On this page</p><a href="#example">Organization switcher</a><a href="#menu">Menu switcher</a></nav></aside></div><script src="../docs.js?v=20261218-v020" defer></script><script>
+(() => {
+  const orgs = [
+    { id: 'nyc', name: 'Sustainable NYC', abbr: 'SN', bg: 'var(--kp-surface-success-accent-1)', fg: 'var(--kp-color-success-800,#1b5e20)' },
+    { id: 'bos', name: 'BOS Pescatarian', abbr: 'BP', bg: '#393938', fg: '#ffffff' },
+    { id: 'lon', name: 'London Ladies', abbr: 'LL', bg: 'var(--kp-surface-primary-accent-1)', fg: '#393938' },
+    { id: 'la', name: "Mom n' Pop LA", abbr: 'MP', bg: '#e53935', fg: '#ffffff' },
+  ];
+  const checkSvg = '<svg class="kp-org-check" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg>';
+  let current = 'nyc';
+  const trigger = document.getElementById('os-trigger');
+  const frame = document.getElementById('os-trigger-frame');
+  const label = document.getElementById('os-trigger-label');
+  const sheet = document.getElementById('os-sheet');
+  const list = document.getElementById('os-list');
+  const status = document.getElementById('os-status');
+
+  const render = () => {
+    const active = orgs.find(o => o.id === current);
+    frame.textContent = active.abbr;
+    frame.style.background = active.bg;
+    frame.style.color = active.fg;
+    label.textContent = active.name;
+    list.innerHTML = orgs.map(o => {
+      const sel = o.id === current;
+      return `<button type="button" role="option" aria-selected="${sel}" class="kp-org-option" data-org="${o.id}">
+        <span class="kp-org-avatar" data-size="sm"${sel ? ' data-selected="true"' : ''}><span class="kp-org-avatar-frame" style="background:${o.bg};color:${o.fg}">${o.abbr}</span><span class="kp-org-avatar-badge">ORG</span></span>
+        <span class="kp-org-option-label">${o.name}</span>${sel ? checkSvg : ''}
+      </button>`;
+    }).join('');
+    list.querySelectorAll('.kp-org-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        current = btn.dataset.org;
+        render();
+        sheet.close();
+        trigger.setAttribute('aria-expanded', 'false');
+        status.textContent = `Switched to ${orgs.find(o => o.id === current).name}.`;
+      });
+    });
+  };
+  render();
+  trigger.addEventListener('click', () => { sheet.showModal(); trigger.setAttribute('aria-expanded', 'true'); });
+  sheet.addEventListener('close', () => trigger.setAttribute('aria-expanded', 'false'));
+  sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+  document.getElementById('os-add').addEventListener('click', () => {
+    sheet.close();
+    status.textContent = 'Add organization clicked.';
+  });
+
+  const menus = [
+    { id: 'all-day', name: 'All Day Menu', description: 'Available until 9:00 PM' },
+    { id: 'breakfast', name: 'Breakfast Menu', description: '6:00 AM – 11:00 AM' },
+    { id: 'late', name: 'Late Night', description: '9:00 PM – 1:00 AM' },
+  ];
+  let currentMenu = 'all-day';
+  const msTrigger = document.getElementById('ms-trigger');
+  const msTitle = document.getElementById('ms-title');
+  const msSub = document.getElementById('ms-sub');
+  const msSheet = document.getElementById('ms-sheet');
+  const msList = document.getElementById('ms-list');
+  const renderMenus = () => {
+    const active = menus.find(m => m.id === currentMenu);
+    msTitle.textContent = active.name;
+    msSub.textContent = active.description;
+    msList.innerHTML = menus.map(m => {
+      const sel = m.id === currentMenu;
+      return `<button type="button" role="option" aria-selected="${sel}" class="kp-org-option" data-menu="${m.id}"><span class="kp-org-option-label kp-org-option-text"><span>${m.name}</span><small>${m.description}</small></span>${sel ? checkSvg : ''}</button>`;
+    }).join('');
+    msList.querySelectorAll('.kp-org-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMenu = btn.dataset.menu;
+        renderMenus();
+        msSheet.close();
+      });
+    });
+  };
+  renderMenus();
+  msTrigger.addEventListener('click', () => { msSheet.showModal(); msTrigger.setAttribute('aria-expanded', 'true'); });
+  msSheet.addEventListener('close', () => msTrigger.setAttribute('aria-expanded', 'false'));
+  msSheet.addEventListener('click', e => { if (e.target === msSheet) msSheet.close(); });
+})();
+</script></html>

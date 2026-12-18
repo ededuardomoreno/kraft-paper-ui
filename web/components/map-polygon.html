@@ -1,0 +1,342 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kraft Paper UI · Map polygon</title><link rel="stylesheet" href="../../foundations/foundations.css"><link rel="stylesheet" href="../primitives.css?v=20261218-map-verified"><link rel="stylesheet" href="../components.css?v=20261218-spotlight-docs"><link rel="stylesheet" href="../guide.css?v=20261218-docs-api"><a class="docs-skip" href="#start">Skip to content</a><header class="docs-header"><a class="docs-brand" href="../guide.html"><span class="docs-mark" aria-hidden="true"></span>Kraft Paper UI</a><nav aria-label="Main navigation"><a href="../guide.html">Get started</a><a href="../catalog.html" aria-current="page">Components</a><a href="../foundations.html">Foundations</a></nav><button class="docs-search" type="button" data-search-open hidden>Search docs <kbd>Ctrl / ⌘ K</kbd></button></header><div class="docs-layout"><aside class="docs-sidebar"><nav aria-label="Documentation"><p>Get started</p><a href="../guide.html">Introduction</a><a href="../guide.html#install">Installation</a><a href="../guide.html#implementation">Implement a component</a><a href="../guide.html#structure">Project structure</a><a href="../guide.html#coverage">Coverage and release status</a><p class="docs-sidebar-section">Overview</p><a href="button.html">Button</a><a href="icon-button.html">Icon button</a><a href="slide-action.html">Slide button</a><a href="expiring-button.html">Expiring button</a><a href="toolbar.html">Toolbar</a><a href="text-input.html">Text input</a><a href="floating-input.html">Floating input</a><a href="otp.html">OTP input</a><a href="select.html">Select</a><a href="multiselect.html">Multiselect</a><a href="textarea.html">Text area</a><a href="checkbox.html">Checkbox</a><a href="radio.html">Radio</a><a href="switch.html">Toggle switch</a><a href="segmented-control.html">Segmented control</a><a href="date-picker.html">Date picker</a><a href="chips.html">Chips</a><a href="avatar.html">Avatar</a><a href="org-switcher.html">Switcher</a><a href="tag-status.html">Tag and status</a><a href="rolling-number.html">Rolling number</a><a href="drop-menu.html">Drop menu</a><a href="section-links.html">Section links</a><a href="dock.html">Dock</a><a href="pagination.html">Pagination</a><a href="alerts.html">Alerts</a><a href="banner.html">Banner</a><a href="poptart.html">Poptart</a><a href="tooltip.html">Tooltip</a><a href="popover-dialog.html">Popover dialog</a><a href="modal-toast.html">Modal and toast</a><a href="spotlight.html">Spotlight</a><a href="accordion.html">Accordion</a><a href="tabs.html">Tabs</a><a href="table.html">Table</a><a href="bottom-sheet.html">Bottom sheet</a><a href="card.html">Card</a><a href="feedback.html">Feedback</a><a href="timeline.html">Timeline</a><a href="vote-note.html">Vote note</a><a href="map-polygon.html" aria-current="page">Map polygon</a><p>Design</p><a href="../foundations.html">Foundation tokens</a></nav></aside><main id="start" class="docs-main"><div class="docs-intro"><div class="docs-crumb"><a href="../catalog.html">Components</a> <span aria-hidden="true">/</span> Map polygon</div><h1>Map frame &amp; polygon maker</h1><p>Interactive operating-area frame with draggable polygon vertices, floating toolbar, and dismissible hint banner.</p></div><section id="example"><div class="docs-component-heading"><h2>Example</h2></div><div class="docs-specimen"><div class="docs-stage" style="flex-direction:column;align-items:flex-start"><div class="kp-map-frame" id="map-demo">
+  <svg class="kp-map-svg" viewBox="0 0 520 400" preserveAspectRatio="none" aria-label="Operating area polygon editor"></svg>
+  <button type="button" class="kp-map-delete" aria-label="Delete area"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192Z"/></svg></button>
+  <div class="kp-map-hint" role="status"><svg class="kp-map-hint-icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg><span>Select the line and points to draw and move them.</span><button type="button" class="kp-map-hint-close" aria-label="Dismiss hint"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
+  <div class="kp-map-toolbar" role="toolbar" aria-label="Map tools">
+    <button type="button" class="kp-map-tool" data-tool="home" aria-label="Reset area"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68Z"/></svg></button>
+    <button type="button" class="kp-map-tool" data-tool="draw" aria-pressed="true" aria-label="Draw polygon"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M200,152a31.84,31.84,0,0,0-19.53,6.68l-23.11-18A31.65,31.65,0,0,0,160,128a31.65,31.65,0,0,0-2.64-12.71l23.11-18A31.84,31.84,0,0,0,200,104a32,32,0,1,0-32-32,31.65,31.65,0,0,0,2.64,12.71l-23.11,18A32,32,0,1,0,128,160a31.84,31.84,0,0,0,19.53-6.68l23.11,18A32,32,0,1,0,200,152Z"/></svg></button>
+    <button type="button" class="kp-map-tool" data-tool="clear" aria-label="Clear points"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M225,80.4,183.6,39a24,24,0,0,0-33.94,0L31,157.66a24,24,0,0,0,0,33.94l30.06,30.06A8,8,0,0,0,66.74,224H216a8,8,0,0,0,0-16H122.34L225,105.34A16,16,0,0,0,225,80.4Z"/></svg></button>
+    <button type="button" class="kp-map-tool" data-tool="lock" aria-pressed="false" aria-label="Lock polygon"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96Z"/></svg></button>
+  </div>
+</div><output id="map-out" class="kp-hint">Drag any corner point to reshape, or click the map to add vertices.</output></div></div><details class="docs-source"><summary>View implementation</summary><div class="docs-code"><div class="docs-code-bar"><span>TSX</span><button type="button" data-copy hidden>Copy</button></div><pre><code>import { Banner, Toolbar, ToolbarButton } from 'kraft-paper-ui';
+
+export function OperatingAreaMap({ mapCanvas }: { mapCanvas: React.ReactNode }) {
+  return (
+    &lt;div className="kp-map-frame is-live"&gt;
+      &lt;div className="kp-map-canvas"&gt;{mapCanvas}&lt;/div&gt;
+      &lt;Banner intent="info" className="kp-map-hint" dismissible&gt;
+        Select the line and points to draw and move them.
+      &lt;/Banner&gt;
+      &lt;Toolbar className="kp-map-toolbar" aria-label="Map tools"&gt;
+        &lt;ToolbarButton aria-label="Reset area"&gt;...&lt;/ToolbarButton&gt;
+        &lt;ToolbarButton aria-label="Draw polygon" pressed&gt;...&lt;/ToolbarButton&gt;
+      &lt;/Toolbar&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div><div class="docs-code"><div class="docs-code-bar"><span>HTML + JS</span><button type="button" data-copy hidden>Copy</button></div><pre><code>&lt;div class="kp-map-frame" id="map"&gt;
+  &lt;svg class="kp-map-svg" viewBox="0 0 520 400"&gt;&lt;/svg&gt;
+  &lt;button type="button" class="kp-map-delete" aria-label="Delete area"&gt;...&lt;/button&gt;
+  &lt;div class="kp-map-toolbar" role="toolbar"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  KraftPaperExamples.mapPolygon(document.getElementById('map'));
+&lt;/script&gt;</code></pre></div></details></section><section id="route"><h2>Route preview thumbnail</h2><div class="docs-specimen"><div class="docs-stage"><div class="kp-card kp-stack" style="width:min(380px,100%);gap:14px">
+  <div><strong style="font:700 1.05rem/1.2 Manrope,'Roboto Flex',sans-serif;color:var(--kp-brand-black,#393938)">La Gloria</strong><div style="font-size:.8125rem;color:var(--kp-text-low-em);margin-top:2px">17623 La Cantera Pkwy #103, San Antonio, TX</div></div>
+  <div class="kp-map-preview-row">
+    <div class="kp-map-preview" role="img" aria-label="Route preview from current location to La Gloria">
+      <svg viewBox="0 0 144 144" aria-hidden="true">
+        <path class="kp-map-route" d="M20,58 L64,70 L78,24 L112,34 L126,118"/>
+        <circle class="kp-map-pin-halo" cx="126" cy="118" r="9"/>
+        <circle class="kp-map-pin" cx="126" cy="118" r="4.5"/>
+        <circle class="kp-map-pin" cx="20" cy="58" r="4.5"/>
+      </svg>
+    </div>
+    <div class="kp-map-meta">
+      <span class="kp-map-meta-item"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-48,0v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm-8-72a24,24,0,0,1-24-24v-8h48v8A24,24,0,0,1,192,136Z"/></svg>3.5 mi away</span>
+      <span class="kp-map-meta-item"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg>2 min away</span>
+    </div>
+  </div>
+</div></div></div><details class="docs-source"><summary>View route preview HTML</summary><div class="docs-code"><div class="docs-code-bar"><span>HTML</span><button type="button" data-copy hidden>Copy</button></div><pre><code>&lt;div class="kp-map-preview-row"&gt;
+  &lt;div class="kp-map-preview"&gt;
+    &lt;svg viewBox="0 0 144 144"&gt;
+      &lt;path class="kp-map-route" d="M20,58 L64,70 L78,24 L112,34 L126,118"/&gt;
+      &lt;circle class="kp-map-pin-halo" cx="126" cy="118" r="9"/&gt;
+      &lt;circle class="kp-map-pin" cx="126" cy="118" r="4.5"/&gt;
+      &lt;circle class="kp-map-pin" cx="20" cy="58" r="4.5"/&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class="kp-map-meta"&gt;
+    &lt;span class="kp-map-meta-item"&gt;3.5 mi away&lt;/span&gt;
+    &lt;span class="kp-map-meta-item"&gt;2 min away&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details></section><section id="providers">
+  <h2>Connecting real map data</h2>
+  <p><code>.kp-map-frame</code> and <code>.kp-map-preview</code> are <strong>provider-agnostic shells</strong>. The CSS street-grid background and inline SVG layers in these examples are offline placeholders so the docs run with zero API keys or billing.</p>
+  <p>In production, replace the placeholder background/SVG with your map SDK container (or static map <code>&lt;img&gt;</code>) while keeping Kraft Paper UI’s floating overlays on top.</p>
+
+  <h3 id="architecture">How the layers work</h3>
+  <div class="kp-card" style="overflow-x:auto;margin-block:12px 20px">
+    <table class="kp-table">
+      <thead><tr><th>Layer</th><th>Class / element</th><th>Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td>Shell</td><td><code>.kp-map-frame</code> / <code>.kp-map-preview</code></td><td><code>position: relative</code>, explicit size (<code>height: 400px</code> or <code>144×144</code>), squircle clip (<code>overflow: hidden</code>), border and elevation.</td></tr>
+        <tr><td>Map canvas</td><td><code>.kp-map-canvas</code> (your SDK mount node)</td><td>Fill <code>position: absolute; inset: 0;</code> with Google Maps, Mapbox, MapLibre, Leaflet, MapKit, or a static <code>&lt;img&gt;</code>.</td></tr>
+        <tr><td>Polygon / route</td><td>SDK native layer</td><td>Draw editable polygons or route polylines inside the map SDK so vertices pan/zoom accurately and emit real coordinates.</td></tr>
+        <tr><td>Overlays</td><td><code>.kp-map-toolbar</code>, <code>.kp-map-hint</code>, <code>.kp-map-delete</code></td><td>Float above the canvas at <code>z-index: 4</code>. Use standalone <code>Banner</code> and <code>Toolbar</code> primitives to compose custom layouts.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="docs-code"><div class="docs-code-bar"><span>CSS</span><button type="button" data-copy hidden>Copy</button></div><pre><code>/* Replace the offline placeholder grid when mounting a real map SDK */
+.kp-map-frame.is-live {
+  background-image: none;
+  touch-action: auto; /* Let the map SDK handle pan/pinch gestures */
+}
+.kp-map-frame.is-live &gt; .kp-map-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+/* Keep map overlays interactive above the SDK canvas */
+.kp-map-frame.is-live &gt; :is(.kp-map-toolbar, .kp-map-hint, .kp-map-delete) {
+  z-index: 4;
+}</code></pre></div>
+
+  <h3 id="checklist">Developer checklist (all providers)</h3>
+  <ul>
+    <li><strong>Restrict API keys:</strong> Store keys in environment variables (e.g. <code>NEXT_PUBLIC_MAPS_KEY</code> / <code>VITE_MAPS_KEY</code>) and restrict them by HTTP referrer and allowed APIs in the provider console. Never commit secret/server keys.</li>
+    <li><strong>Keep attribution visible:</strong> Most providers require their logo and copyright notice to remain unobstructed. Leave safe space away from <code>.kp-map-toolbar</code> and <code>.kp-map-hint</code>, and verify <code>overflow: hidden</code> does not clip corner text.</li>
+    <li><strong>Normalize coordinate order:</strong> GeoJSON, Mapbox, and MapLibre use <code>[lng, lat]</code>. Google Maps, Leaflet, and Apple MapKit use <code>{ lat, lng }</code> or <code>[lat, lng]</code>. Convert at your API boundary.</li>
+    <li><strong>Use explicit dimensions:</strong> Always give <code>.kp-map-frame</code> a non-zero height and trigger your SDK’s resize method if the frame renders inside a hidden tab, modal, or bottom sheet.</li>
+    <li><strong>Static vs. interactive thumbnails:</strong> For dense lists/cards, prefer a Static Maps <code>&lt;img&gt;</code> inside <code>.kp-map-preview</code> over mounting dozens of WebGL map instances.</li>
+  </ul>
+
+  <h3 id="comparison">Provider comparison</h3>
+  <div class="kp-card" style="overflow-x:auto;margin-block:12px 24px">
+    <table class="kp-table">
+      <thead><tr><th>Provider</th><th>Cost / model</th><th>Polygon editing</th><th>Static thumbnail</th><th>Coord order</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Google Maps</strong></td><td>Pay-as-you-go (per-SKU free monthly caps; no longer a $200 pool)</td><td><code>Polygon({ editable: true })</code> or Terra Draw</td><td>Static Maps API</td><td><code>{ lat, lng }</code></td></tr>
+        <tr><td><strong>Mapbox GL JS</strong></td><td>Free tier (50k loads, 50k static, 100k directions/mo), then usage-based</td><td><code>@mapbox/mapbox-gl-draw</code></td><td>Static Images API</td><td><code>[lng, lat]</code></td></tr>
+        <tr><td><strong>MapLibre GL JS</strong></td><td>Open source (BSD); bring your own tiles</td><td><code>terra-draw</code> / Mapbox Draw adapter</td><td>Provider static API or server tile render</td><td><code>[lng, lat]</code></td></tr>
+        <tr><td><strong>Leaflet</strong></td><td>Open source (BSD); bring your own tiles</td><td><code>leaflet-geoman</code> / <code>leaflet-draw</code></td><td>Static tile snapshot or canvas</td><td><code>[lat, lng]</code></td></tr>
+        <tr><td><strong>Apple MapKit JS</strong></td><td>Apple Developer Program (250k views, 25k calls &amp; snapshots/day)</td><td><code>mapkit.PolygonOverlay</code> + custom handles</td><td>Maps Web Snapshots API</td><td><code>{ lat, lng }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="google-maps">1. Google Maps Platform</h3>
+  <p><strong>What you need:</strong> A Google Cloud project with billing enabled, <em>Maps JavaScript API</em> (and <em>Maps Static API</em> for thumbnails), and an HTTP-referrer-restricted API key. Install <code>@googlemaps/js-api-loader</code> (v2 functional API: <code>setOptions</code> + <code>importLibrary</code>). Note that since March 1, 2025, Google uses per-SKU free monthly caps (Essentials: 10k, Pro: 5k, Enterprise: 1k events/month) instead of the old $200 credit.</p>
+  <div class="docs-code"><div class="docs-code-bar"><span>TS</span><button type="button" data-copy hidden>Copy</button></div><pre><code>import { setOptions, importLibrary } from '@googlemaps/js-api-loader';
+
+setOptions({ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY!, v: 'weekly' });
+const { Map, Polygon } = await importLibrary('maps');
+
+const map = new Map(containerEl, {
+  center: { lat: 30.2672, lng: -97.7431 },
+  zoom: 13,
+  disableDefaultUI: true, // Use Kraft Paper .kp-map-toolbar instead
+});
+
+const zone = new Polygon({
+  paths: initialLatLngs, // [{ lat, lng }, ...]
+  editable: true,
+  fillColor: '#4caf50',
+  fillOpacity: 0.28,
+  strokeColor: '#4c84e8',
+  strokeWeight: 3,
+});
+zone.setMap(map);
+
+const emit = () =&gt; onChange(zone.getPath().getArray().map(p =&gt; p.toJSON()));
+zone.getPath().addListener('set_at', emit);
+zone.getPath().addListener('insert_at', emit);</code></pre></div>
+  <div class="docs-code"><div class="docs-code-bar"><span>HTML (Route preview)</span><button type="button" data-copy hidden>Copy</button></div><pre><code>&lt;div class="kp-map-preview"&gt;
+  &lt;img
+    src="https://maps.googleapis.com/maps/api/staticmap?size=288x288&amp;path=color:0x4c84e8ff|weight:5|enc:YOUR_POLYLINE&amp;key=YOUR_KEY"
+    alt="Route preview to La Gloria"
+    style="width:100%;height:100%;object-fit:cover"
+  /&gt;
+&lt;/div&gt;</code></pre></div>
+
+  <h3 id="mapbox">2. Mapbox GL JS</h3>
+  <p><strong>What you need:</strong> A Mapbox account, a public access token (<code>pk.*</code>) restricted to your domains, and packages <code>mapbox-gl</code> plus <code>@mapbox/mapbox-gl-draw</code>. Import Mapbox’s CSS so controls and attribution render properly.</p>
+  <div class="docs-code"><div class="docs-code-bar"><span>TS</span><button type="button" data-copy hidden>Copy</button></div><pre><code>import mapboxgl from 'mapbox-gl';
+import MapboxDraw from '@mapbox/mapbox-gl-draw';
+import 'mapbox-gl/dist/mapbox-gl.css';
+import '@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css';
+
+mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN!;
+
+const map = new mapboxgl.Map({
+  container: containerEl,
+  style: 'mapbox://styles/mapbox/streets-v12',
+  center: [-97.7431, 30.2672], // [lng, lat]
+  zoom: 13,
+});
+
+const draw = new MapboxDraw({ displayControlsDefault: false, controls: { polygon: true, trash: true } });
+map.addControl(draw);
+
+// Connect Kraft Paper .kp-map-tool buttons:
+// drawBtn.onclick  = () =&gt; draw.changeMode('draw_polygon');
+// clearBtn.onclick = () =&gt; draw.deleteAll();
+map.on('draw.create', () =&gt; onChange(draw.getAll())); // GeoJSON FeatureCollection
+map.on('draw.update', () =&gt; onChange(draw.getAll()));</code></pre></div>
+
+  <h3 id="maplibre">3. MapLibre GL JS (open source)</h3>
+  <p><strong>What you need:</strong> No Mapbox token required. Install <code>maplibre-gl</code> and pick a vector tile provider (e.g. OpenFreeMap, MapTiler, Stadia Maps, or self-hosted Protomaps PMTiles). Pair with <code>terra-draw</code> for polygon editing.</p>
+  <div class="docs-code"><div class="docs-code-bar"><span>TS</span><button type="button" data-copy hidden>Copy</button></div><pre><code>import maplibregl from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+
+const map = new maplibregl.Map({
+  container: containerEl,
+  style: 'https://tiles.openfreemap.org/styles/positron', // Or your MapTiler/PMTiles style URL
+  center: [-97.7431, 30.2672], // [lng, lat]
+  zoom: 13,
+});
+
+map.on('load', () =&gt; {
+  map.addSource('zone', { type: 'geojson', data: zoneGeoJson });
+  map.addLayer({
+    id: 'zone-fill',
+    type: 'fill',
+    source: 'zone',
+    paint: { 'fill-color': '#4caf50', 'fill-opacity': 0.28 },
+  });
+  map.addLayer({
+    id: 'zone-line',
+    type: 'line',
+    source: 'zone',
+    paint: { 'line-color': '#4c84e8', 'line-width': 3 },
+  });
+});</code></pre></div>
+
+  <h3 id="leaflet">4. Leaflet</h3>
+  <p><strong>What you need:</strong> Lightweight 2D map library with no WebGL requirement. Install <code>leaflet</code> (and <code>@geoman-io/leaflet-geoman-free</code> or <code>leaflet-draw</code> for interactive editing). Use a commercial tile host in production rather than hammering public OSM tiles.</p>
+  <div class="docs-code"><div class="docs-code-bar"><span>TS</span><button type="button" data-copy hidden>Copy</button></div><pre><code>import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import '@geoman-io/leaflet-geoman-free';
+import '@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css';
+
+const map = L.map(containerEl, { zoomControl: false }).setView([30.2672, -97.7431], 13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&amp;copy; OpenStreetMap contributors',
+}).addTo(map);
+
+const zone = L.polygon(initialLatLngs, { color: '#4c84e8', fillColor: '#4caf50', fillOpacity: 0.28 }).addTo(map);
+zone.pm.enable({ allowSelfIntersection: false });
+zone.on('pm:edit', () =&gt; onChange(zone.getLatLngs()));</code></pre></div>
+
+  <h3 id="apple-mapkit">5. Apple MapKit JS</h3>
+  <p><strong>What you need:</strong> An Apple Developer Program membership (includes 250,000 daily map views, 25,000 service calls, and 25,000 Maps Web Snapshots/day), a MapKit JS Key ID + Team ID + private key (<code>.p8</code>), and a <strong>server endpoint</strong> that signs short-lived JWT tokens (never embed the <code>.p8</code> key in client code). MapKit JS v6 also supports static domain-bound tokens and an npm loader. Matches native iOS MapKit visuals cleanly.</p>
+  <div class="docs-code"><div class="docs-code-bar"><span>TS</span><button type="button" data-copy hidden>Copy</button></div><pre><code>// Load Apple's script: https://cdn.apple-mapkit.com/mk/5.x.x/mapkit.js
+mapkit.init({
+  authorizationCallback: done =&gt; {
+    fetch('/api/mapkit-token').then(r =&gt; r.text()).then(done);
+  },
+});
+
+const map = new mapkit.Map(containerEl, { showsZoomControl: false, showsCompass: mapkit.FeatureVisibility.Hidden });
+const coords = initialLatLngs.map(p =&gt; new mapkit.Coordinate(p.lat, p.lng));
+
+const overlay = new mapkit.PolygonOverlay(coords, {
+  style: new mapkit.Style({
+    fillColor: '#4caf50',
+    fillOpacity: 0.28,
+    strokeColor: '#4c84e8',
+    lineWidth: 3,
+  }),
+});
+map.addOverlay(overlay);</code></pre></div>
+  <div class="docs-notice"><strong>Route previews on Apple Maps:</strong> Use MapKit Web Snapshots (signed server URL returning a PNG) inside <code>.kp-map-preview</code> to avoid mounting an interactive map for every delivery card.</div>
+
+  <h3 id="route-overlay">How the route thumbnail acquires directions &amp; draws vectors</h3>
+  <p>A route thumbnail combines two separate pieces of data: a <strong>directions response</strong> (the path, distance, and ETA) and a <strong>map background image</strong> covering the same geographic bounds. Keeping the line and dots in an SVG overlay is what preserves Kraft Paper’s crisp <code>.kp-map-route</code> stroke, <code>.kp-map-pin</code> dots, and animated <code>.kp-map-pin-halo</code> pulse beacon.</p>
+  <ol>
+    <li><strong>Fetch directions (backend proxy recommended):</strong> Send origin and destination coordinates to a routing API (Google Routes API, Mapbox Directions, OSRM, OpenRouteService, or Valhalla). Cache the response per order so scrolling lists don’t re-bill every render.</li>
+    <li><strong>Extract geometry &amp; metadata:</strong> Read the returned polyline (decoded to <code>[lat, lng][]</code> or GeoJSON <code>LineString</code>) and plug <code>distance</code> / <code>duration</code> directly into <code>.kp-map-meta</code>.</li>
+    <li><strong>Compute bounding box + padding:</strong> Take min/max <code>lat</code> and <code>lng</code> across the route and expand slightly (e.g. 18–22% padding) so pins and the pulsing halo never clip against the squircle edge.</li>
+    <li><strong>Request the matching static tile image:</strong> Pass that exact <code>bbox</code> to your static map endpoint so the <code>&lt;img&gt;</code> fills <code>.kp-map-preview</code> with <code>object-fit: cover</code>.</li>
+    <li><strong>Project <code>[lat, lng]</code> → SVG <code>(x, y)</code>:</strong> Use Web Mercator math to map each route point into <code>viewBox="0 0 144 144"</code>, then render the <code>&lt;path&gt;</code> and <code>&lt;circle&gt;</code> elements over the image.</li>
+  </ol>
+
+  <div class="docs-code"><div class="docs-code-bar"><span>TS — Square Web Mercator projection for .kp-map-preview SVG</span><button type="button" data-copy hidden>Copy</button></div><pre><code>type LatLng = { lat: number; lng: number };
+type BBox = { west: number; south: number; east: number; north: number };
+
+const mercY = (lat: number) =&gt;
+  Math.log(Math.tan(Math.PI / 4 + ((lat * Math.PI) / 180) / 2));
+const invMercY = (y: number) =&gt;
+  ((2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180) / Math.PI;
+
+/**
+ * Expand a route bbox to a 1:1 square in Web Mercator space (with padding).
+ * Without this step, static APIs like Mapbox expand the shorter axis to fit
+ * a square 288x288 image and a naive bbox projection would stretch the SVG.
+ */
+export function squareMercatorBBox(points: LatLng[], padRatio = 0.2): BBox {
+  let west = Infinity, east = -Infinity, yMin = Infinity, yMax = -Infinity;
+  for (const p of points) {
+    const x = (p.lng * Math.PI) / 180;
+    const y = mercY(p.lat);
+    west = Math.min(west, x); east = Math.max(east, x);
+    yMin = Math.min(yMin, y); yMax = Math.max(yMax, y);
+  }
+  const span = Math.max(east - west, yMax - yMin, 1e-4) * (1 + padRatio * 2);
+  const cx = (west + east) / 2;
+  const cy = (yMin + yMax) / 2;
+  return {
+    west: ((cx - span / 2) * 180) / Math.PI,
+    east: ((cx + span / 2) * 180) / Math.PI,
+    south: invMercY(cy - span / 2),
+    north: invMercY(cy + span / 2),
+  };
+}
+
+export function projectRouteToSvg(points: LatLng[], bbox: BBox, size = 144) {
+  const xSpan = bbox.east - bbox.west;
+  const yMin = mercY(bbox.south);
+  const ySpan = mercY(bbox.north) - yMin;
+
+  const toXY = (p: LatLng) =&gt; ({
+    x: Number((((p.lng - bbox.west) / xSpan) * size).toFixed(1)),
+    y: Number(((1 - (mercY(p.lat) - yMin) / ySpan) * size).toFixed(1)),
+  });
+
+  const coords = points.map(toXY);
+  const d = coords.map((c, i) =&gt; `${i === 0 ? 'M' : 'L'}${c.x},${c.y}`).join(' ');
+  return { d, origin: coords[0], destination: coords[coords.length - 1] };
+}</code></pre></div>
+
+  <div class="docs-code"><div class="docs-code-bar"><span>TSX — Putting the static image + SVG vector overlay together</span><button type="button" data-copy hidden>Copy</button></div><pre><code>const bbox = squareMercatorBBox(routePoints);
+const { d, origin, destination } = projectRouteToSvg(routePoints, bbox, 144);
+// Example Mapbox bbox URL:
+// `https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/[${bbox.west},${bbox.south},${bbox.east},${bbox.north}]/288x288?access_token=${token}`
+
+&lt;div className="kp-map-preview"&gt;
+  &lt;img
+    src={staticMapUrlForBBox(bbox, 288, 288)}
+    alt=""
+    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+  /&gt;
+  &lt;svg viewBox="0 0 144 144" aria-hidden="true"&gt;
+    &lt;path className="kp-map-route" d={d} /&gt;
+    &lt;circle className="kp-map-pin-halo" cx={destination.x} cy={destination.y} r="9" /&gt;
+    &lt;circle className="kp-map-pin" cx={destination.x} cy={destination.y} r="4.5" /&gt;
+    &lt;circle className="kp-map-pin" cx={origin.x} cy={origin.y} r="4.5" /&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;</code></pre></div>
+
+  <div class="kp-card" style="overflow-x:auto;margin-block:12px 16px">
+    <table class="kp-table">
+      <thead><tr><th>Routing API</th><th>What it returns</th><th>Notes for exact SVG alignment</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Mapbox Directions + Static Images</strong></td><td>GeoJSON <code>LineString</code>, <code>distance</code>, <code>duration</code></td><td>Accepts <code>[minLon,minLat,maxLon,maxLat]</code> bbox. Because Mapbox expands the shorter axis to fit <code>width×height</code>, square the bbox with <code>squareMercatorBBox()</code> first (and pass no extra <code>padding</code> if you already padded in Mercator space).</td></tr>
+        <tr><td><strong>Google Routes + Static Maps</strong></td><td><code>encodedPolyline</code>, <code>distanceMeters</code>, <code>duration</code></td><td>Google Static Maps snaps to an <strong>integer zoom level</strong>; compute the exact center + integer zoom first, or let Google draw the line/pins directly with <code>path=color:0x4c84e8ff|weight:5|enc:...</code> if you don’t need the animated pulse dot.</td></tr>
+        <tr><td><strong>OSRM / OpenRouteService / Valhalla</strong></td><td>GeoJSON or encoded polyline + ETA</td><td>Free/self-hostable routing. Pair with Mapbox/MapTiler/Geoapify static bbox tiles for the background <code>&lt;img&gt;</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="docs-notice"><strong>No-drift fallback:</strong> If you don’t need the animated CSS pulse dot on a dense list, bake the route path and pins directly into the static map URL (zero projection math). Reserve the SVG vector overlay for active orders, tracking cards, and detail views where live pulse motion matters.</div>
+</section><p><a href="../catalog.html" class="kp-link">← All components</a></p></main><aside class="docs-outline"><nav aria-label="On this page"><p>On this page</p><a href="#example">Polygon editor</a><a href="#route">Route preview</a><a href="#providers">Connecting real maps</a><a href="#architecture">Layer stack</a><a href="#checklist">Checklist</a><a href="#comparison">Comparison</a><a href="#google-maps">Google Maps</a><a href="#mapbox">Mapbox</a><a href="#maplibre">MapLibre</a><a href="#leaflet">Leaflet</a><a href="#apple-mapkit">Apple MapKit</a><a href="#route-overlay">Directions &amp; vectors</a></nav></aside></div><script src="../components.js?v=20261218-map"></script><script src="../docs.js?v=20261218-v020" defer></script><script>
+(() => {
+  const out = document.getElementById('map-out');
+  window.KraftPaperExamples.mapPolygon(document.getElementById('map-demo'), {
+    onChange: pts => {
+      out.textContent = pts.length
+        ? `${pts.length} vertices — drag any corner point or click to add more.`
+        : 'Area cleared — click anywhere on the map to draw a new polygon.';
+    },
+  });
+})();
+</script></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kraft Paper UI · Expiring button</title><link rel="stylesheet" href="../../foundations/foundations.css"><link rel="stylesheet" href="../primitives.css?v=20261218-exp-colors"><link rel="stylesheet" href="../components.css?v=20261218-spotlight-docs"><link rel="stylesheet" href="../guide.css?v=20261218-docs-api"><a class="docs-skip" href="#start">Skip to content</a><header class="docs-header"><a class="docs-brand" href="../guide.html"><span class="docs-mark" aria-hidden="true"></span>Kraft Paper UI</a><nav aria-label="Main navigation"><a href="../guide.html">Get started</a><a href="../catalog.html" aria-current="page">Components</a><a href="../foundations.html">Foundations</a></nav><button class="docs-search" type="button" data-search-open hidden>Search docs <kbd>Ctrl / ⌘ K</kbd></button></header><div class="docs-layout"><aside class="docs-sidebar"><nav aria-label="Documentation"><p>Get started</p><a href="../guide.html">Introduction</a><a href="../guide.html#install">Installation</a><a href="../guide.html#implementation">Implement a component</a><a href="../guide.html#structure">Project structure</a><a href="../guide.html#coverage">Coverage and release status</a><p class="docs-sidebar-section">Overview</p><a href="button.html">Button</a><a href="icon-button.html">Icon button</a><a href="slide-action.html">Slide button</a><a href="expiring-button.html" aria-current="page">Expiring button</a><a href="text-input.html">Text input</a><a href="floating-input.html">Floating input</a><a href="otp.html">OTP input</a><a href="select.html">Select</a><a href="multiselect.html">Multiselect</a><a href="textarea.html">Text area</a><a href="checkbox.html">Checkbox</a><a href="radio.html">Radio</a><a href="switch.html">Toggle switch</a><a href="segmented-control.html">Segmented control</a><a href="date-picker.html">Date picker</a><a href="chips.html">Chips</a><a href="avatar.html">Avatar</a><a href="org-switcher.html">Switcher</a><a href="tag-status.html">Tag and status</a><a href="rolling-number.html">Rolling number</a><a href="drop-menu.html">Drop menu</a><a href="section-links.html">Section links</a><a href="dock.html">Dock</a><a href="pagination.html">Pagination</a><a href="alerts.html">Alerts</a><a href="banner.html">Banner</a><a href="poptart.html">Poptart</a><a href="tooltip.html">Tooltip</a><a href="popover-dialog.html">Popover dialog</a><a href="modal-toast.html">Modal and toast</a><a href="spotlight.html">Spotlight</a><a href="accordion.html">Accordion</a><a href="tabs.html">Tabs</a><a href="table.html">Table</a><a href="bottom-sheet.html">Bottom sheet</a><a href="card.html">Card</a><a href="feedback.html">Feedback</a><a href="timeline.html">Timeline</a><a href="vote-note.html">Vote note</a><a href="map-polygon.html">Map polygon</a><p>Design</p><a href="../foundations.html">Foundation tokens</a></nav></aside><main id="start" class="docs-main"><div class="docs-intro"><div class="docs-crumb"><a href="../catalog.html">Components</a> <span aria-hidden="true">/</span> Expiring button</div><h1>Expiring button</h1><p>Time-limited action button with an animated striped countdown bar along the top edge.</p></div><section id="example"><div class="docs-component-heading"><h2>Example</h2></div><div class="docs-specimen"><div class="docs-stage"><div class="kp-card kp-stack" style="width:min(360px,100%);gap:14px">
+  <div style="text-align:center;font:800 2rem/1.1 Manrope,'Roboto Flex',sans-serif;color:var(--kp-brand-black,#393938)">$35.60</div>
+  <hr class="kp-divider" style="margin:0">
+  <div class="kp-stack" style="gap:2px"><strong style="color:var(--kp-brand-black,#393938)">#A1B2C0</strong><span style="color:var(--kp-text-low-em);font-size:.9375rem">Auto accepting by 10:11 AM</span></div>
+  <div class="kp-stack" style="gap:10px">
+    <button type="button" class="kp-action" style="width:100%;min-block-size:52px;border-radius:16px;border:0;background:var(--kp-brand-black,#393938);color:#fff;font-size:1.05rem" id="exp-accept">Accept Now</button>
+    <button type="button" class="kp-expiring-btn" data-intent="danger" id="exp-decline"><span class="kp-expiring-track" aria-hidden="true"><span class="kp-expiring-bar"></span></span><span>Decline</span></button>
+  </div>
+  <div class="row" style="justify-content:space-between;gap:8px">
+    <output id="exp-status" class="kp-hint">10s countdown running…</output>
+    <button type="button" class="kp-action" data-variant="tertiary" data-size="sm" id="exp-restart">Restart</button>
+  </div>
+</div></div></div><details class="docs-source"><summary>View implementation</summary><div class="docs-code"><div class="docs-code-bar"><span>TSX</span><button type="button" data-copy hidden>Copy</button></div><pre><code>import { ExpiringButton } from 'kraft-paper-ui';
+
+export function Demo() {
+  return (
+    &lt;ExpiringButton
+      durationMs={10000}
+      intent="danger"
+      onExpire={() =&gt; console.log('Auto-accepted')}
+    &gt;
+      Decline
+    &lt;/ExpiringButton&gt;
+  );
+}</code></pre></div><div class="docs-code"><div class="docs-code-bar"><span>HTML</span><button type="button" data-copy hidden>Copy</button></div><pre><code>&lt;button type="button" class="kp-expiring-btn" data-intent="danger" id="decline"&gt;
+  &lt;span class="kp-expiring-track" aria-hidden="true"&gt;&lt;span class="kp-expiring-bar"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span&gt;Decline&lt;/span&gt;
+&lt;/button&gt;</code></pre></div></details></section><section id="colors"><h2>Kraft Paper color variants</h2><div class="docs-specimen"><div class="docs-stage"><div class="kp-stack" style="width:min(360px,100%);gap:12px">
+  <button type="button" class="kp-expiring-btn" data-intent="success" data-demo-exp="12000"><span class="kp-expiring-track" aria-hidden="true"><span class="kp-expiring-bar"></span></span><span>Accept</span></button>
+  <button type="button" class="kp-expiring-btn" data-intent="neutral" data-demo-exp="12000"><span class="kp-expiring-track" aria-hidden="true"><span class="kp-expiring-bar"></span></span><span>Decline</span></button>
+  <button type="button" class="kp-expiring-btn" data-intent="primary" data-demo-exp="12000"><span class="kp-expiring-track" aria-hidden="true"><span class="kp-expiring-bar"></span></span><span>Claim offer</span></button>
+  <button type="button" class="kp-expiring-btn" data-intent="dark" data-demo-exp="12000"><span class="kp-expiring-track" aria-hidden="true"><span class="kp-expiring-bar"></span></span><span>Confirm</span></button>
+  <div class="row" style="justify-content:flex-end"><button type="button" class="kp-action" data-variant="tertiary" data-size="sm" id="exp-colors-restart">Restart all</button></div>
+</div></div></div></section><p><a href="../catalog.html" class="kp-link">← All components</a></p></main><aside class="docs-outline"><nav aria-label="On this page"><p>On this page</p><a href="#example">Example</a><a href="#colors">Color variants</a></nav></aside></div><script src="../components.js?v=20261218-exp-colors"></script><script src="../docs.js?v=20261218-v020" defer></script><script>
+(() => {
+  const status = document.getElementById('exp-status');
+  const declineBtn = document.getElementById('exp-decline');
+  let timer = null;
+  let tickInt = 0;
+  const start = () => {
+    clearInterval(tickInt);
+    let left = 10;
+    status.textContent = `${left}s remaining…`;
+    tickInt = setInterval(() => {
+      left = Math.max(0, left - 1);
+      if (left > 0) status.textContent = `${left}s remaining…`;
+    }, 1000);
+    timer = window.KraftPaperExamples.expiringButton(declineBtn, {
+      durationMs: 10000,
+      onExpire: () => {
+        clearInterval(tickInt);
+        status.textContent = 'Expired — order auto-accepted.';
+      },
+    });
+  };
+  start();
+  document.getElementById('exp-accept').addEventListener('click', () => {
+    clearInterval(tickInt);
+    timer?.stop();
+    declineBtn.disabled = true;
+    status.textContent = 'Accepted now.';
+  });
+  declineBtn.addEventListener('click', () => {
+    clearInterval(tickInt);
+    timer?.stop();
+    declineBtn.disabled = true;
+    status.textContent = 'Order declined.';
+  });
+  document.getElementById('exp-restart').addEventListener('click', start);
+
+  const variantButtons = [...document.querySelectorAll('[data-demo-exp]')];
+  const variantTimers = variantButtons.map(btn =>
+    window.KraftPaperExamples.expiringButton(btn, { durationMs: Number(btn.dataset.demoExp) })
+  );
+  document.getElementById('exp-colors-restart').addEventListener('click', () => {
+    variantTimers.forEach(t => t.start());
+  });
+})();
+</script></html>
