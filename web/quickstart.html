@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kraft Paper UI · Quickstart</title>
+<link rel="stylesheet" href="../foundations/foundations.css">
+<link rel="stylesheet" href="primitives.css">
+<style>
+body { max-width: 30rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.5 "Roboto Flex", sans-serif; background: var(--kp-surface-surface-0); color: var(--kp-text-high-em) }
+form { display: grid; gap: 1rem }
+button { justify-self: start }
+</style>
+<main>
+  <h1>Delivery reference</h1>
+  <form>
+    <label class="kp-field" for="reference">Reference (required)
+      <input class="kp-input" id="reference" name="reference" required aria-describedby="hint">
+      <span class="kp-hint" id="hint">Use a name you’ll recognize later.</span>
+    </label>
+    <label class="kp-choice"><input type="checkbox" name="receipt"> Include a receipt</label>
+    <button class="kp-action" type="submit">Save</button>
+    <p role="status" id="result"></p>
+  </form>
+</main>
+<script>
+const form = document.querySelector('form');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  document.querySelector('#result').textContent =
+    'Reference recorded for this preview: ' + new FormData(form).get('reference');
+});
+</script>
+</html>

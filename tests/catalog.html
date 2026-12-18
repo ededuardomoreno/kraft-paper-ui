@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Catalog checks</title>
+<h1>Running</h1><pre></pre><iframe src="../web/catalog.html" title="Catalog" height="800"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+frame.onload=async()=>{
+ const d=frame.contentDocument, $=s=>d.querySelector(s);
+ let count=0;
+ function test(condition,name){
+   if(!condition)throw Error(name);
+   document.querySelector('pre').textContent+=++count+' '+name+'\n';
+ }
+ try{
+  $('#minus').click();$('#minus').click();
+  test($('#minus').disabled && d.activeElement===$('#add'),'zero stops');
+  $('#add').click();test(!$('#minus').disabled,'add');
+  test(d.querySelectorAll('#chip-state-board [data-visual-state]').length===20,'all voting chip visual states');
+  $('.docs-source:has(#chip-state-board) summary').click();
+  test($('span[data-size="small"][data-visual-state="default"]').getBoundingClientRect().height===32,'small chip height');
+  test($('span[data-size="medium"][data-visual-state="default"]').getBoundingClientRect().height===40,'medium chip height');
+  const radios=d.querySelectorAll('[name=speed]');
+  radios[1].click();test(!radios[0].checked && radios[1].checked,'radio');
+  $('[role=switch]').click();test(!$('[role=switch]').checked,'switch');
+  $('[data-votes]').click();test($('[data-votes]').textContent==='9','vote');
+  $('[data-votes]').click();test($('[data-votes]').textContent==='8','undo vote');
+  $('.kp-switcher label:last-child').click();test($('.kp-switcher label:last-child input').checked,'switcher');
+  $('textarea').value='abc';$('textarea').dispatchEvent(new Event('input'));test($('#notes-count').textContent.startsWith('3 '),'notes');
+  $('.kp-pages button:last-child').click();test($('#range').value.includes('11–20'),'pagination');
+  $('.kp-menu summary').click();test($('.kp-menu').open,'disclosure');
+  const drop = $('.kp-drop-trigger');
+  const choice = $('.kp-drop-row input');
+  const note = d.getElementById(drop.getAttribute('aria-controls'));
+  drop.click();
+  test(!note.hidden && drop.getAttribute('aria-expanded')==='true' && choice.checked,'drop row disclosure preserves selection');
+  choice.click();
+  test(!choice.checked && !note.hidden,'drop row selection preserves disclosure');
+  $('#ack').click();test($('#dismissible-alert').hidden,'dismiss');
+  $('#restore').click();test(!$('#dismissible-alert').hidden && d.activeElement===$('#dismissible-alert .kp-notice-close'),'restore focus');
+  $('#stacked-alert .kp-notice-close').click();
+  test($('#stacked-alert').hidden && !$('#dismissible-alert').hidden && d.activeElement===$('#restore-stacked'),'close only the stacked alert');
+  $('#restore-stacked').click();
+  $('#open').click();test($('.kp-dialog').open,'modal');
+  $('[value=confirm]').click();await new Promise(r=>setTimeout(r,100));
+  test($('.kp-toast').textContent.includes('confirmed'),'toast');
+  const month=$('[data-month]').textContent;
+  $('[data-next]').click();test(month!==$('[data-month]').textContent,'month');
+  $('[data-days] button').click();test($('[data-days] button').ariaPressed==='true','select date');
+  test($('[data-pending-date]').value && !$('#chosen').value,'draft date remains uncommitted');
+  $('[data-set-date]').click();
+  const committed = $('[data-pending-date]').value;
+  $('[data-days] button:nth-child(2)').click();
+  $('[data-cancel-date]').click();
+  test($('[data-pending-date]').value===committed && $('#chosen').value.includes('Pickup date set'),'cancel restores the committed date');
+  $('[data-days] button').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));
+  test($('[data-month]').textContent===month,'keyboard month boundary');
+  for(const w of [320,768,1280]){
+    frame.width=w;
+    for(const size of [100,200]){
+      d.documentElement.style.fontSize=size+'%';
+      test(d.documentElement.scrollWidth<=w,'width '+w+' at '+size+'%');
+    }
+  }
+  document.querySelector('h1').textContent=count+' checks passed';
+ }catch(e){document.querySelector('h1').textContent='Failed '+e.message}
+};
+</script></html>

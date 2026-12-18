@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Web pilot checks</title>
+<h1 id="summary">Running checks</h1><pre id="log"></pre>
+<iframe title="Pilot" width="640" height="850" src="../web/index.html"></iframe>
+<script>
+const frame=document.querySelector('iframe')
+let count=0
+const js=expression=>frame.contentWindow.eval(expression)
+async function check(expression){
+  if(!await js(expression)) throw new Error(expression)
+  document.querySelector('#log').textContent+='PASS '+(++count)+' '+expression.slice(0,80)+'\n'
+}
+frame.onload=async()=>{
+try {
+  await js("byId('reference').focus()")
+  await check("document.activeElement.id==='reference' && getComputedStyle(document.activeElement).outlineWidth==='2px'")
+  await js("form.requestSubmit()")
+  await check("byId('reference').getAttribute('aria-invalid')==='true' && !byId('reference-error').hidden")
+  await js("byId('reference').value='Sample'; byId('reference').dispatchEvent(new Event('input'))")
+  await check("byId('reference-error').hidden && byId('all').indeterminate")
+  await js("byId('all').focus()")
+  await js("byId('all').click()")
+  await check("byId('all').checked && new FormData(form).getAll('update').length===2")
+  await js("byId('all').click()")
+  await check("!new FormData(form).has('update') && !form.querySelector(':disabled').checked")
+  await js("form.reset()")
+  await check("byId('all').indeterminate && !byId('consent').checked")
+  await js("byId('reference').value='ABC'; form.requestSubmit()")
+  await check("document.activeElement.id==='consent' && !byId('consent-error').hidden")
+  await js("byId('consent').click(); byId('save').focus()")
+  await js("form.requestSubmit()")
+  await check("document.activeElement.id==='save' && byId('save').ariaDisabled==='true'")
+  await js("form.reset(); byId('remove').focus(); byId('remove').click()")
+  await check("byId('save').ariaDisabled===null && byId('removed').textContent.includes('Removing')")
+  await js('new Promise(resolve=>setTimeout(resolve,900))')
+  await check("byId('result').textContent==='' && !byId('stop').offsetWidth && document.activeElement.id==='all'")
+  await js("form.reset()")
+  await check(`(async()=>{
+    const b=document.createElement('button'), status=document.createElement('span')
+    b.type='button'; b.dataset.icon=''
+    try { KraftPaper.action(b,status,()=>{},{}); return false } catch {}
+    b.ariaLabel='Test'
+    let calls=0
+    const a=KraftPaper.action(b,status,async()=>{if(++calls===1) throw Error()}, {failure:'retry',success:'ok'})
+    b.click(); b.click(); await Promise.resolve()
+    if(calls!==1 || status.textContent!=='retry') return false
+    b.click(); await Promise.resolve(); a.destroy()
+    return calls===2 && status.textContent==='ok'
+  })()`)
+  await check(`(async()=>{
+    let done
+    const old=reference.check(()=>new Promise(r=>done=r))
+    await reference.check(()=> 'new')
+    done('stale'); await old
+    return byId('reference-error').textContent==='new'
+  })()`)
+  for(const width of [320,768,1280]){
+    frame.width=width
+    for(const size of [100,200]){
+      await js("document.documentElement.style.fontSize='"+size+"%'")
+      await check('document.documentElement.scrollWidth<='+width)
+    }
+  }
+
+  document.querySelector('#summary').textContent=count+' checks passed'
+} catch(e) { document.querySelector('#summary').textContent='Failure '+e.message }
+}
+</script></html>

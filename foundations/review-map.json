@@ -1,0 +1,1600 @@
+{
+  "source": {
+    "fileKey": "hn3OKlA41P5X89tS9NrmpW",
+    "canvasSHA256": "c57ee6afd8f0401f4c5aa772aa19dd270e273e6683e9c8f13840ca1b2f24ed4a"
+  },
+  "labels": [
+    {
+      "root": "964:23514",
+      "textPath": "964:23522/612:6551",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "49:4021",
+      "textPath": "49:4029/612:6551",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5227",
+      "textPath": "7637:5229",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5211",
+      "textPath": "7637:5213",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5223",
+      "textPath": "7637:5225",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5207",
+      "textPath": "7637:5209",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5191",
+      "textPath": "7637:5193",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5219",
+      "textPath": "7637:5221",
+      "foreground": "VariableID:2003:21259",
+      "backgroundSample": "B8D9C0",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5203",
+      "textPath": "7637:5205",
+      "foreground": "VariableID:2003:21259",
+      "backgroundSample": "B8D9C0",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5187",
+      "textPath": "7637:5189",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5183",
+      "textPath": "7637:5185",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "53A354",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5099",
+      "textPath": "7637:5101",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5051",
+      "textPath": "7637:5053",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5095",
+      "textPath": "7637:5097",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5047",
+      "textPath": "7637:5049",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:4999",
+      "textPath": "7637:5001",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5091",
+      "textPath": "7637:5093",
+      "foreground": "VariableID:2003:21259",
+      "backgroundSample": "B8D9C0",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5043",
+      "textPath": "7637:5045",
+      "foreground": "VariableID:2003:21259",
+      "backgroundSample": "B8D9C0",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:4995",
+      "textPath": "7637:4997",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:4991",
+      "textPath": "7637:4993",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "53A354",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5115",
+      "textPath": "7637:5117",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5067",
+      "textPath": "7637:5069",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5111",
+      "textPath": "7637:5113",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5063",
+      "textPath": "7637:5065",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5015",
+      "textPath": "7637:5017",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5107",
+      "textPath": "7637:5109",
+      "foreground": "VariableID:2003:21259",
+      "backgroundSample": "B8D9C0",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5059",
+      "textPath": "7637:5061",
+      "foreground": "VariableID:2003:21259",
+      "backgroundSample": "B8D9C0",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5011",
+      "textPath": "7637:5013",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5007",
+      "textPath": "7637:5009",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "53A354",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5131",
+      "textPath": "7637:5133",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5083",
+      "textPath": "7637:5085",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5127",
+      "textPath": "7637:5129",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5079",
+      "textPath": "7637:5081",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5031",
+      "textPath": "7637:5033",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5123",
+      "textPath": "7637:5125",
+      "foreground": "VariableID:2003:21259",
+      "backgroundSample": "B8D9C0",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5075",
+      "textPath": "7637:5077",
+      "foreground": "VariableID:2003:21259",
+      "backgroundSample": "B8D9C0",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5027",
+      "textPath": "7637:5029",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "7637:5023",
+      "textPath": "7637:5025",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "53A354",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6781",
+      "textPath": "612:6783",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6765",
+      "textPath": "612:6767",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6777",
+      "textPath": "612:6779",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6761",
+      "textPath": "612:6763",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6745",
+      "textPath": "612:6747",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6773",
+      "textPath": "612:6775",
+      "foreground": "VariableID:2003:21283",
+      "backgroundSample": "EFADA9",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6757",
+      "textPath": "612:6759",
+      "foreground": "VariableID:2003:21283",
+      "backgroundSample": "EFADA9",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6741",
+      "textPath": "612:6743",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6769",
+      "textPath": "612:6771",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6753",
+      "textPath": "612:6755",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6737",
+      "textPath": "612:6739",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6306",
+      "textPath": "74:6645",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7544",
+      "textPath": "74:7562",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "53A354",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6752",
+      "textPath": "74:6770",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7564",
+      "textPath": "74:7582",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "83BD92",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6928",
+      "textPath": "74:6946",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7584",
+      "textPath": "74:7602",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "83BD92",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6653",
+      "textPath": "612:6655",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6605",
+      "textPath": "612:6607",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6649",
+      "textPath": "612:6651",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6601",
+      "textPath": "612:6603",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6553",
+      "textPath": "612:6555",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6645",
+      "textPath": "612:6647",
+      "foreground": "VariableID:2003:21283",
+      "backgroundSample": "EFADA9",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6597",
+      "textPath": "612:6599",
+      "foreground": "VariableID:2003:21283",
+      "backgroundSample": "EFADA9",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6549",
+      "textPath": "612:6551",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6641",
+      "textPath": "612:6643",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6593",
+      "textPath": "612:6595",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6545",
+      "textPath": "612:6547",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6322",
+      "textPath": "74:6593",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7624",
+      "textPath": "74:7642",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "53A354",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6772",
+      "textPath": "74:6790",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7644",
+      "textPath": "74:7662",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "83BD92",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6948",
+      "textPath": "74:6966",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7664",
+      "textPath": "74:7682",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "83BD92",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6669",
+      "textPath": "612:6671",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6621",
+      "textPath": "612:6623",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6665",
+      "textPath": "612:6667",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6617",
+      "textPath": "612:6619",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6569",
+      "textPath": "612:6571",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6661",
+      "textPath": "612:6663",
+      "foreground": "VariableID:2003:21283",
+      "backgroundSample": "EFADA9",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6613",
+      "textPath": "612:6615",
+      "foreground": "VariableID:2003:21283",
+      "backgroundSample": "EFADA9",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6565",
+      "textPath": "612:6567",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6657",
+      "textPath": "612:6659",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6609",
+      "textPath": "612:6611",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6561",
+      "textPath": "612:6563",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6338",
+      "textPath": "74:6572",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7704",
+      "textPath": "74:7722",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "53A354",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6792",
+      "textPath": "74:6810",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7724",
+      "textPath": "74:7742",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "83BD92",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6968",
+      "textPath": "74:6986",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7744",
+      "textPath": "74:7762",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "83BD92",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6685",
+      "textPath": "612:6687",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6637",
+      "textPath": "612:6639",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6681",
+      "textPath": "612:6683",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6633",
+      "textPath": "612:6635",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6585",
+      "textPath": "612:6587",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6677",
+      "textPath": "612:6679",
+      "foreground": "VariableID:2003:21283",
+      "backgroundSample": "EFADA9",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6629",
+      "textPath": "612:6631",
+      "foreground": "VariableID:2003:21283",
+      "backgroundSample": "EFADA9",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6581",
+      "textPath": "612:6583",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6673",
+      "textPath": "612:6675",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6625",
+      "textPath": "612:6627",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "612:6577",
+      "textPath": "612:6579",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6354",
+      "textPath": "74:6356",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7784",
+      "textPath": "74:7802",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "53A354",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6812",
+      "textPath": "74:6830",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7804",
+      "textPath": "74:7822",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "83BD92",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:6988",
+      "textPath": "74:7006",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "E37069",
+      "checkMeaning": false
+    },
+    {
+      "root": "74:7824",
+      "textPath": "74:7842",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "83BD92",
+      "checkMeaning": false
+    },
+    {
+      "root": "8137:4069",
+      "textPath": "8137:2494/7637:5005",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": false
+    },
+    {
+      "root": "8137:8335",
+      "textPath": "8137:8002/7637:5005",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": false
+    },
+    {
+      "root": "831:11709",
+      "textPath": "831:11715",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "831:11691",
+      "textPath": "831:11697",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "831:11700",
+      "textPath": "831:11706",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3758",
+      "textPath": "2107:3764",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3758",
+      "textPath": "2107:6982/214:2516",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3767",
+      "textPath": "2107:3773",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3767",
+      "textPath": "2107:6976/214:2520",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3812",
+      "textPath": "2107:3818",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3812",
+      "textPath": "2107:6952/214:2532",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3821",
+      "textPath": "2107:3827",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3821",
+      "textPath": "2107:6946/214:2536",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3866",
+      "textPath": "2107:3872",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3866",
+      "textPath": "2107:6917/214:2532",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3875",
+      "textPath": "2107:3881",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "2107:3875",
+      "textPath": "2107:6911/214:2536",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "73:6037",
+      "textPath": "73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "1398:16621",
+      "textPath": "1398:16623/146:596",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "189:1851",
+      "textPath": "189:1853/146:596",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "1398:16625",
+      "textPath": "1398:16627/146:596",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "189:1535",
+      "textPath": "189:1537/146:596",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "151:668",
+      "textPath": "151:654/146:596",
+      "foreground": "VariableID:2003:21509",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": true
+    },
+    {
+      "root": "175:891",
+      "textPath": "175:893/146:596",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "761:9431",
+      "textPath": "761:9442",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "EBEBEB",
+      "checkMeaning": false
+    },
+    {
+      "root": "761:9421",
+      "textPath": "761:9443",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "EBEBEB",
+      "checkMeaning": false
+    },
+    {
+      "root": "761:9426",
+      "textPath": "761:9444",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "EBEBEB",
+      "checkMeaning": false
+    },
+    {
+      "root": "963:24413",
+      "textPath": "963:24428/151:654/146:596",
+      "foreground": "VariableID:2003:21509",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": true
+    },
+    {
+      "root": "963:24479",
+      "textPath": "963:24496/151:654/146:596",
+      "foreground": "VariableID:2003:21509",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": true
+    },
+    {
+      "root": "963:24553",
+      "textPath": "963:24568/151:654/146:596",
+      "foreground": "VariableID:2003:21509",
+      "backgroundSample": "FDFDFC",
+      "checkMeaning": true
+    },
+    {
+      "root": "761:11263",
+      "textPath": "73:6252/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "550:4972",
+      "textPath": "73:6083/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "550:4944",
+      "textPath": "73:6077/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "761:11251",
+      "textPath": "73:6246/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "550:4852",
+      "textPath": "73:6071/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "550:4840",
+      "textPath": "73:6073/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "761:11255",
+      "textPath": "73:6250/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "550:4876",
+      "textPath": "73:6081/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "550:4856",
+      "textPath": "73:6075/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "761:11259",
+      "textPath": "73:6248/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "550:4892",
+      "textPath": "73:6079/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "550:4872",
+      "textPath": "73:6053/73:6036",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "DC4C44",
+      "checkMeaning": false
+    },
+    {
+      "root": "1085:17540",
+      "textPath": "1085:17542",
+      "foreground": "VariableID:2003:21247",
+      "backgroundSample": "A8C3DD",
+      "checkMeaning": false
+    },
+    {
+      "root": "1085:17532",
+      "textPath": "1085:17534",
+      "foreground": "VariableID:2003:21246",
+      "backgroundSample": "ECF2F8",
+      "checkMeaning": false
+    },
+    {
+      "root": "1219:16223",
+      "textPath": "1219:16225",
+      "foreground": "VariableID:2003:21283",
+      "backgroundSample": "EFADA9",
+      "checkMeaning": false
+    },
+    {
+      "root": "1219:16227",
+      "textPath": "1219:16229",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "1085:17516",
+      "textPath": "1085:17518",
+      "foreground": "VariableID:2003:21259",
+      "backgroundSample": "B8D9C0",
+      "checkMeaning": false
+    },
+    {
+      "root": "1085:17508",
+      "textPath": "1085:17510",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "214:2566",
+      "textPath": "214:2568",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FDF3CB",
+      "checkMeaning": false
+    },
+    {
+      "root": "214:2518",
+      "textPath": "214:2520",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "214:2562",
+      "textPath": "214:2564",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FBE9A5",
+      "checkMeaning": false
+    },
+    {
+      "root": "214:2514",
+      "textPath": "214:2516",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "1085:17544",
+      "textPath": "1085:17546",
+      "foreground": "VariableID:2003:21247",
+      "backgroundSample": "A8C3DD",
+      "checkMeaning": false
+    },
+    {
+      "root": "1085:17536",
+      "textPath": "1085:17538",
+      "foreground": "VariableID:2003:21246",
+      "backgroundSample": "ECF2F8",
+      "checkMeaning": false
+    },
+    {
+      "root": "1219:16231",
+      "textPath": "1219:16233",
+      "foreground": "VariableID:2003:21283",
+      "backgroundSample": "EFADA9",
+      "checkMeaning": false
+    },
+    {
+      "root": "1219:16235",
+      "textPath": "1219:16237",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "1085:17520",
+      "textPath": "1085:17522",
+      "foreground": "VariableID:2003:21259",
+      "backgroundSample": "B8D9C0",
+      "checkMeaning": false
+    },
+    {
+      "root": "1085:17512",
+      "textPath": "1085:17514",
+      "foreground": "VariableID:2003:21258",
+      "backgroundSample": "F0F7F1",
+      "checkMeaning": false
+    },
+    {
+      "root": "214:2582",
+      "textPath": "214:2584",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FDF3CB",
+      "checkMeaning": false
+    },
+    {
+      "root": "214:2534",
+      "textPath": "214:2536",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "214:2578",
+      "textPath": "214:2580",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FBE9A5",
+      "checkMeaning": false
+    },
+    {
+      "root": "214:2530",
+      "textPath": "214:2532",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "959:14369",
+      "textPath": "959:14371/959:14430",
+      "foreground": "VariableID:2003:21282",
+      "backgroundSample": "FCEDEC",
+      "checkMeaning": false
+    },
+    {
+      "root": "959:14381",
+      "textPath": "959:14383/959:14430",
+      "foreground": "VariableID:2003:21509",
+      "backgroundSample": "EBEBEB",
+      "checkMeaning": true
+    },
+    {
+      "root": "218:2746",
+      "textPath": "218:2748",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "220:2277",
+      "textPath": "220:2279",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "218:2762",
+      "textPath": "218:2764",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "220:2281",
+      "textPath": "220:2283",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "218:2778",
+      "textPath": "218:2780",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "220:2285",
+      "textPath": "220:2287",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "218:2794",
+      "textPath": "218:2796",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FBE9A5",
+      "checkMeaning": false
+    },
+    {
+      "root": "220:2289",
+      "textPath": "220:2291",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FDF3CB",
+      "checkMeaning": false
+    },
+    {
+      "root": "218:2810",
+      "textPath": "218:2812",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FBE9A5",
+      "checkMeaning": false
+    },
+    {
+      "root": "220:2293",
+      "textPath": "220:2295",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FDF3CB",
+      "checkMeaning": false
+    },
+    {
+      "root": "218:2826",
+      "textPath": "218:2828",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FBE9A5",
+      "checkMeaning": false
+    },
+    {
+      "root": "220:2297",
+      "textPath": "220:2299",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FDF3CB",
+      "checkMeaning": false
+    },
+    {
+      "root": "218:2938",
+      "textPath": "218:2940",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FAE48E",
+      "checkMeaning": false
+    },
+    {
+      "root": "220:2301",
+      "textPath": "220:2303",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FFFCF4",
+      "checkMeaning": false
+    },
+    {
+      "root": "218:2954",
+      "textPath": "218:2956",
+      "foreground": "VariableID:2003:21498",
+      "backgroundSample": "FBE9A5",
+      "checkMeaning": false
+    },
+    {
+      "root": "220:2305",
+      "textPath": "220:2307",
+      "foreground": "VariableID:2003:21176",
+      "backgroundSample": "FDF3CB",
+      "checkMeaning": false
+    }
+  ],
+  "icons": [
+    {
+      "root": "214:2514",
+      "instance": "214:2515",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "214:2514",
+      "instance": "214:2517",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "2107:3767",
+      "instance": "2107:3771",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "2107:3767",
+      "instance": "2107:3775",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "214:2530",
+      "instance": "214:2531",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "214:2530",
+      "instance": "214:2533",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "2107:3821",
+      "instance": "2107:3825",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "2107:3821",
+      "instance": "2107:3829",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "2107:3875",
+      "instance": "2107:3879",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "2107:3875",
+      "instance": "2107:3883",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "831:11691",
+      "instance": "831:11695",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "831:11691",
+      "instance": "831:11699",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "831:11700",
+      "instance": "831:11704",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "831:11700",
+      "instance": "831:11708",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "831:11709",
+      "instance": "831:11713",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "831:11709",
+      "instance": "831:11717",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "214:2562",
+      "instance": "214:2563",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "214:2562",
+      "instance": "214:2565",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "214:2578",
+      "instance": "214:2579",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "214:2578",
+      "instance": "214:2581",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2746",
+      "instance": "218:2747",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2746",
+      "instance": "218:2749",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2762",
+      "instance": "218:2763",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2762",
+      "instance": "218:2765",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2778",
+      "instance": "218:2779",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2778",
+      "instance": "218:2781",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2938",
+      "instance": "218:2939",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2938",
+      "instance": "218:2941",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2794",
+      "instance": "218:2795",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2794",
+      "instance": "218:2797",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2810",
+      "instance": "218:2811",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2810",
+      "instance": "218:2813",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2826",
+      "instance": "218:2827",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2826",
+      "instance": "218:2829",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2954",
+      "instance": "218:2955",
+      "overridePath": [
+        "143:1216"
+      ],
+      "foreground": "VariableID:2003:21498"
+    },
+    {
+      "root": "218:2954",
+      "instance": "218:2957",
+      "overridePath": [
+        "143:1368"
+      ],
+      "foreground": "VariableID:2003:21498"
+    }
+  ]
+}

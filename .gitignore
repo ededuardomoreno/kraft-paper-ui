@@ -1,0 +1,4 @@
+.DS_Store
+*.fig
+__pycache__/
+docs/evidence/

@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Kraft Paper · Browser checks</title>
+<style>body{background:#f4f2ed;color:#222;font:16px system-ui;margin:20px}h1{font-size:24px}pre{white-space:pre-wrap}iframe{border:0;display:block;transform-origin:0 0}button{padding:8px;margin-right:6px;font:inherit}</style>
+<h1>Foundations · Browser checks</h1><pre aria-live="polite" id="report"></pre><nav></nav>
+<script>
+const out=document.querySelector('#report'),frame=document.createElement('iframe')
+const log=s=>out.textContent+=s+'\n'
+const widths=[320,390,768,1280,1440]
+function size(w){frame.width=w;frame.height=900;frame.style.transform='scale('+Math.min(1,(innerWidth-40)/w)+')'}
+for(const w of widths){let b=document.createElement('button');b.textContent=w;b.onclick=()=>size(w);document.querySelector('nav').append(b)}
+function verify(){
+ const doc=frame.contentDocument,win=frame.contentWindow
+ const get=s=>doc.querySelector(s),all=s=>[...doc.querySelectorAll(s)]
+ const buttons=all('nav button')
+ if(buttons.length!==3)throw Error('Start a local server for this folder and open check.html there.')
+ const source=JSON.parse(get('#data').textContent)
+ const tokens=new Map(source.tokens.map(t=>[t.id,t]))
+ const colors=source.tokens.filter(t=>t.type==='color')
+ const probe=doc.body.appendChild(doc.createElement('span'))
+ const bg=el=>win.getComputedStyle(el).backgroundColor
+ let errors=[]
+ const check=(v,s)=>{if(!v)errors.push(s)}
+ for(const w of widths){
+  size(w)
+  errors=[]
+  for(const [i,total] of [204,96,11].entries()){
+   buttons[i].click()
+   check(all('article').length===total,'count '+i)
+   const viewport=doc.documentElement.clientWidth
+   check(win.innerWidth===w,'viewport')
+   check(doc.documentElement.scrollWidth<=viewport,'page overflow '+i)
+   check(get('h1').scrollWidth<=get('h1').clientWidth+1,'headline overflow')
+   check(all('article').every(a=>a.scrollWidth<=a.clientWidth+1),'card overflow '+i)
+   if(!i){
+    const swatches=all('.swatch span')
+    for(const [j,color] of colors.entries()){
+     let token=color
+     while(token.reference)token=tokens.get(token.reference)
+     const {r,g,b,a}=token.value
+     probe.style.backgroundColor='color(srgb '+[r,g,b].join(' ')+' / '+a+')'
+     check(probe.style.backgroundColor && bg(swatches[j])===bg(probe),color.key)
+     const label=swatches[j].closest('article').querySelector('code').textContent.split(' ')[0]
+     check(label.length===(a===1?7:9),'hex '+color.key)
+    }
+    const search=get('input[type=search]')
+    search.value='--kp-text-white';search.dispatchEvent(new win.Event('input'));check(all('article').length===1,'CSS search')
+    search.value='text/white';search.dispatchEvent(new win.Event('input'));check(all('article').length===1,'search')
+    search.value='';get('select').value='outline';get('select').dispatchEvent(new win.Event('change'));check(all('article').length===24,'filter')
+   }else if(i===1){
+    const samples=all('.sample')
+    check(get('#note').textContent.includes('Manrope'),'font status')
+    for(const [idx,t] of source.typography.entries()){
+     const style=win.getComputedStyle(samples[idx])
+     check(parseFloat(style.fontSize)===t.size,'size '+t.node)
+     check(Math.abs(parseFloat(style.lineHeight)-t.lineHeight.value)<.1,'height '+t.node)
+     const tracking=t.tracking.value*(t.tracking.unit==='PIXELS'?1:t.size/100)
+     check(Math.abs((parseFloat(style.letterSpacing)||0)-tracking)<.01,'tracking '+t.node)
+     check((style.textTransform==='uppercase')===(t.case==='UPPER'),'case '+t.node)
+     check(+style.fontWeight===(t.font.variationSettings?.wght??500),'weight '+t.node)
+    }
+    get('#edit').value='KraftPaperLongUnbrokenLabel';get('#edit').dispatchEvent(new win.Event('input'))
+    check(doc.documentElement.scrollWidth<=viewport,'long label')
+    doc.documentElement.style.fontSize='32px'
+    check(all('.sample').every((el,j)=>parseFloat(win.getComputedStyle(el).fontSize)===2*source.typography[j].size),'double root size')
+    check(doc.documentElement.scrollWidth<=viewport,'double size overflow')
+    doc.documentElement.style.fontSize=''
+    get('#edit').value='The quick brown fox'
+   }else check(all('.radius span').every((el,i)=>parseFloat(win.getComputedStyle(el).borderRadius)===[0,4,6,8,12,16,20,32,48,64,100][i]),'radii')
+  }
+  log(w+'px  '+(errors.length?'FAIL '+[...new Set(errors)].slice(0,8).join(', '):'PASS'))
+ }
+ size(1280);buttons[0].click()
+ for(const name of ['Fraunces','Roboto Flex','Manrope']){
+  const ctx=doc.createElement('canvas').getContext('2d')
+  function measure(f){ctx.font='500 40px '+f;return ctx.measureText('Hamburgefonts 1234567890').width}
+  log(name+' · '+(measure('"'+name+'",monospace')===measure('"'+name+'",serif')?'family detected':'fallback detected'))
+ }
+}
+frame.onload=()=>{try{verify()}catch(e){log('ERROR '+e.message)}}
+frame.title='Foundations preview';frame.src='preview.html';document.body.append(frame)
+</script></html>

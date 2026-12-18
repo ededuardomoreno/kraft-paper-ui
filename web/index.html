@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kraft Paper UI · Form controls</title>
+<link rel="stylesheet" href="../foundations/foundations.css">
+<link rel="stylesheet" href="primitives.css">
+<style>
+body { margin:0; background:var(--kp-surface-surface-0); color:var(--kp-text-high-em); font: 1rem/1.5 "Roboto Flex",sans-serif }
+main { max-width: 34rem; padding:clamp(18px,5vw,56px); margin:auto; overflow-wrap:anywhere }
+header { border-top:8px solid var(--kp-surface-primary); padding-top:16px }
+small { font-size:.75rem; letter-spacing:.12em; font-weight:700 }
+h1 { font:700 clamp(2rem,6vw,3rem)/1.15 Manrope,sans-serif; letter-spacing:-.04em; margin:.5rem 0 }
+p { margin:0 0 1.5rem; color:var(--kp-text-med-em) }
+fieldset { border:0; padding:0; margin:0; min-width:0 }
+legend { padding:0; font-weight:600 }
+form, fieldset { display:grid; gap:18px }
+fieldset label { margin-inline-start:24px }
+fieldset label:first-of-type { margin:12px 0 0 }
+.row[hidden] { display:none }
+.row { display:flex; gap:16px; align-items:center; flex-wrap:wrap }
+.row > span { flex:1; min-width:6rem }
+#save { min-width:min(120px,100%) }
+hr { border:0; border-top:1px solid var(--kp-surface-surface-4); width:100%; margin:0 }
+.link { background:none; border:0; text-decoration:underline; font:inherit; color:inherit; cursor:pointer; padding:8px }
+[role=status] { font-size:.875rem }
+[role=status]:empty { margin:0 }
+</style>
+<main>
+<nav><a href="catalog.html">Browse the component catalog</a></nav>
+<header><small>KRAFT PAPER UI &nbsp; / &nbsp; WEB PILOT</small>
+<h1>Form controls</h1>
+<p>Try a delivery request. All changes stay in this tab.</p></header>
+<form id="request" novalidate>
+<div class="kp-field">
+<label for="reference">Reference (required)</label>
+<input class="kp-input" name="reference" id="reference" required aria-describedby="hint">
+<span id="hint" class="kp-hint">Use a name you’ll recognize later.</span>
+<span class="kp-error" id="reference-error" hidden></span>
+</div>
+<div class="row" id="stop"><span>Stop 2 · Reception</span>
+<button type="button" id="remove" class="kp-action" data-icon aria-label="Remove stop 2">
+<svg viewBox="0 0 18 18" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M4 14L14 4"/></svg>
+</button></div>
+<div id="removed" role="status"></div>
+<hr>
+<fieldset>
+<legend>Delivery updates</legend>
+<label class="kp-choice"><input id="all" type="checkbox">All available updates</label>
+<label class="kp-choice"><input name="update" type="checkbox" value="pickup" checked>Picked up</label>
+<label class="kp-choice"><input name="update" type="checkbox" value="arrival">Delivered</label>
+<label class="kp-choice"><input name="update" type="checkbox" value="return" disabled>Returned (unavailable)</label>
+</fieldset>
+<hr>
+<div><label class="kp-choice"><input type="checkbox" id="consent" name="consent" required>I confirm the details are correct (required)</label>
+<span id="consent-error" class="kp-error" hidden></span></div>
+<div class="row"><button class="kp-action" id="save" type="submit">Save</button>
+<button type="reset" class="link">Reset</button>
+<span id="result" role="status"></span></div>
+</form>
+</main>
+<script src="primitives.js"></script>
+<script>
+const byId = id => document.getElementById(id);
+const form = byId('request');
+const group = KraftPaper.bindGroup(byId('all'),form.querySelectorAll('[name=update]'));
+const reference = KraftPaper.validation(byId('reference'),byId('reference-error'),byId('result'));
+const consent = KraftPaper.validation(byId('consent'),byId('consent-error'),byId('result'));
+const pause = () => new Promise(resolve => setTimeout(resolve,800));
+const save = KraftPaper.action(byId('save'),byId('result'),pause,
+  {pending:'Saving…',success:'Saved in this demo.',failure:'Could not save. Try again.'}, () => {
+    byId('result').textContent = '';
+    const missing = !byId('reference').value.trim();
+    const unchecked = !byId('consent').checked;
+    reference.report(missing ? 'Enter a reference.' : '',true);
+    consent.report(unchecked ? 'Confirm the details before saving.' : '',!missing);
+    return !missing && !unchecked;
+  });
+const remove = KraftPaper.action(byId('remove'),byId('removed'),async signal => {
+  await pause();
+  if (signal.aborted) return;
+  if (document.activeElement === byId('remove')) byId('all').focus();
+  byId('stop').hidden = true;
+}, {pending:'Removing stop 2…',success:'Stop 2 removed.',failure:'Could not remove stop 2. Try again.'});
+form.addEventListener('reset',() => {
+  save.cancel(); remove.cancel();
+  byId('stop').hidden = false;
+  byId('result').textContent = byId('removed').textContent = '';
+});
+</script>
+</html>

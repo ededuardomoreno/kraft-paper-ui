@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kraft Paper · Foundations</title>
+<style>/* STYLES */</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#1f1f1f;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1280px;margin:auto;padding:0 clamp(18px,5vw,76px)}header{padding-top:30px}
+.top,nav,.bar,.split{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,.mono,code{font:12px/1.55 ui-monospace,monospace}small{letter-spacing:.08em;text-transform:uppercase}
+.logo{font-weight:750;letter-spacing:-.04em;font-size:20px}.logo:before{content:'';display:inline-block;width:18px;height:21px;background:var(--kp-color-primary-500);border:1px solid;border-radius:4px;box-shadow:3px 3px 0;vertical-align:-3px;margin-right:12px;transform:rotate(-8deg)}
+.hero{margin:28px 0;background:var(--kp-color-primary-500);padding:clamp(22px,4vw,54px);border-radius:20px;color:#100c20}
+h1{font:500 clamp(46px,8vw,102px)/1 "Fraunces",Georgia,serif;letter-spacing:-.055em;margin:12px 0 20px}
+p{margin:6px 0;max-width:66ch}nav{justify-content:flex-start;gap:6px}
+button,input,select{font:inherit;color:inherit;padding:10px 15px;border:1px solid #77766f;background:transparent;border-radius:9px;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{background:#1f1f1f;color:white;border-color:#1f1f1f}button:hover{border-color:#111}
+:focus-visible{outline:3px solid #215889;outline-offset:3px}
+.bar{margin:22px 0;border-top:1px solid #cecdc4;padding-top:22px}input{flex:1;min-width:min(190px,100%)}[hidden]{display:none!important}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:22px 16px;padding-bottom:50px}
+article{min-width:0;overflow-wrap:anywhere}article b{font-size:15px}article code{display:block;color:#51504b}
+.swatch{height:124px;border-radius:12px;margin-bottom:12px;border:1px solid #0002;background:repeating-conic-gradient(#eee 0 25%,white 0 50%) 0/16px 16px;overflow:hidden}
+.swatch span{display:block;height:100%}.radius{display:grid;place-items:center;background:#ecebe4}
+.radius span{width:104px;height:93px;border:1.5px solid #191919;background:var(--kp-color-primary-500)}
+#grid.types{display:block}.types article{border-top:1px solid #ccc;padding:25px 0}.sample{padding:18px 0;overflow-wrap:anywhere}
+#note{font-size:14px;color:#504f49;margin:0 0 22px}#edit{width:100%;margin-bottom:16px}footer{border-top:1px solid #ccc;padding:20px 0 50px}a{color:inherit}
+h1{overflow-wrap:anywhere}
+@media(max-width:480px){
+ header{padding-top:18px}.hero{margin:18px 0}h1{font-size:clamp(30px,11.25vw,46px)}
+ nav button{padding-inline:9px}.bar{margin:16px 0;padding-top:16px}
+}
+</style></head><body><header><div class="top"><span class="logo">Kraft Paper</span><small>M1　 /　 Internal preview</small></div>
+<div class="hero"><small>Design system　 /　 01</small><h1>Foundations</h1><p>Explore 215 design variables and 96 text styles from the Kraft Paper source file. Each entry includes its Figma identifier.</p></div></header>
+<main><nav aria-label="Collection"><button aria-pressed="true">Colors</button><button aria-pressed="false">Typography</button><button aria-pressed="false">Radii</button></nav>
+<div class="bar"><input type="search" aria-label="Search by name or ID" placeholder="Find a token, style or ID"><select aria-label="Filter collection"></select><output aria-live="polite"></output></div>
+<input id="edit" aria-label="Type specimen phrase" value="The quick brown fox" hidden>
+<p id="note"></p><div id="grid"></div><footer><small>Source　 /　 <a href="https://www.figma.com/design/hn3OKlA41P5X89tS9NrmpW/Kraft-Paper">Kraft Paper ↗</a>　 /　 15 Dec 2026</small></footer></main>
+<script type="application/json" id="data">/* DATA */</script>
+<script>
+const data=JSON.parse(document.querySelector('#data').textContent)
+const byID=new Map(data.tokens.map(t=>[t.id,t]))
+const grid=document.querySelector('#grid'),search=document.querySelector('[type=search]'),filter=document.querySelector('select'),edit=document.querySelector('#edit')
+const buttons=[...document.querySelectorAll('nav button')]
+const group=t=>t.font?t.font.family:t.name.split('/')[0]
+function el(tag,parent,label,cls=''){const x=document.createElement(tag);x.className=cls;x.textContent=label;parent.append(x);return x}
+function hex(t){while(t.reference)t=byID.get(t.reference);return '#'+['r','g','b','a'].map(k=>Math.round(t.value[k]*255).toString(16).padStart(2,'0')).join('').toUpperCase().replace(/^(......)FF$/,'$1')}
+function fontStatus(name){
+ const ctx=document.createElement('canvas').getContext('2d')
+ if(!ctx)return name+' (unknown)'
+ const width=fallback=>{
+  ctx.font='500 40px "'+name+'",'+fallback
+  return ctx.measureText('Hamburgefonts 1234567890').width
+ }
+ return name+(width('monospace')===width('serif')?' (detected)':' (fallback)')
+}
+let mode=0,items=[]
+function render(){
+ grid.replaceChildren()
+ const match=items.filter(t=>(!filter.value||group(t)===filter.value)&&[t.font?'.'+t.key:'--'+t.key,t.name,t.node,t.id,t.styleID,t.font?.family,byID.get(t.reference)?.name,t.type==='color'?hex(t):''].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
+ document.querySelector('output').textContent=match.length+' of '+items.length
+ if(!match.length)el('p',grid,'No matches. Try another name or clear the filter.')
+ for(const t of match){
+  const a=el('article',grid,'')
+  if(mode===1){
+   el('b',a,t.name)
+   el('div',a,edit.value||'Aa',t.key+' sample')
+   el('code',a,t.font.family+' '+t.font.style+' · '+t.size+'/'+t.lineHeight.value+' px · tracking '+t.tracking.value+(t.tracking.unit==='PIXELS'?'px':'%'))
+   el('code',a,'.'+t.key+' · '+t.node)
+  }else{
+   const s=el('span',el('div',a,'',mode===0?'swatch':'swatch radius'),'')
+   if(!mode)s.style.backgroundColor='var(--'+t.key+')'
+   else s.style.borderRadius='calc(var(--'+t.key+') * 1px)'
+   el('b',a,t.name)
+   el('code',a,mode===0?hex(t)+(t.reference?' ← '+byID.get(t.reference).name:''):t.value+' · unit unspecified')
+   el('code',a,'--'+t.key)
+   el('code',a,t.id)
+  }
+ }
+}
+function show(i){
+ mode=i;search.value='';items=i===1?data.typography:data.tokens.filter(t=>t.type===(i===0?'color':'number'))
+ if(i===2)items.sort((a,b)=>a.value-b.value)
+ grid.className=i===1?'types':''
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+ filter.replaceChildren();el('option',filter,'All groups').value=''
+ for(const g of new Set(items.map(group)))el('option',filter,g).value=g
+ filter.selectedIndex=0;filter.hidden=i===2;edit.hidden=i!==1
+ document.querySelector('#note').textContent=['Select a group to explore primitives or semantic roles. Hex values are rounded for display. Arrows identify alias targets.','Edit the sample above. Local font check · '+[...new Set(data.typography.map(group))].map(fontStatus).join(', ')+'. Family detection is approximate. No fonts are bundled.','Preview only. One source unit is shown as one CSS pixel. The shared values have no assigned unit.'][i]
+ render()
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));filter.onchange=search.oninput=edit.oninput=render;show(0)
+</script></body></html>

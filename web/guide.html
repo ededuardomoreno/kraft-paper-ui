@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kraft Paper UI · Implementation guide</title>
+<link rel="stylesheet" href="../foundations/foundations.css">
+<link rel="stylesheet" href="primitives.css?v=20261217-surfaces">
+<link rel="stylesheet" href="guide.css?v=20261217-v2">
+<a class="docs-skip" href="#start">Skip to content</a>
+<header class="docs-header">
+  <a class="docs-brand" href="guide.html"><span class="docs-mark" aria-hidden="true"></span>Kraft Paper UI</a>
+  <nav aria-label="Main navigation"><a href="guide.html" aria-current="page">Get started</a><a href="catalog.html">Components</a><a href="foundations.html">Foundations</a></nav>
+  <button class="docs-search" type="button" data-search-open hidden>Search docs <kbd>Ctrl / ⌘ K</kbd></button>
+</header>
+<div class="docs-layout">
+<aside class="docs-sidebar"><nav aria-label="Documentation">
+<p>Get started</p><a href="guide.html" aria-current="page">Introduction</a><a href="guide.html#install">Installation</a><a href="guide.html#implementation">Implement a component</a><a href="guide.html#structure">Project structure</a><a href="guide.html#coverage">Coverage and release status</a>
+<p class="docs-sidebar-section">Overview</p><a href="components/button.html">Button</a><a href="components/icon-button.html">Icon button</a><a href="components/text-input.html">Text input</a><a href="components/select.html">Select</a><a href="components/textarea.html">Text area</a><a href="components/checkbox.html">Checkbox</a><a href="components/radio.html">Radio</a><a href="components/switch.html">Switch</a><a href="components/segmented-control.html">Segmented control</a><a href="components/date-picker.html">Date picker</a><a href="components/chips.html">Chips</a><a href="components/avatar.html">Avatar</a><a href="components/tag-status.html">Tag and status</a><a href="components/drop-menu.html">Drop menu</a><a href="components/section-links.html">Section links</a><a href="components/pagination.html">Pagination</a><a href="components/alerts.html">Alerts</a><a href="components/tooltip.html">Tooltip</a><a href="components/popover-dialog.html">Popover dialog</a><a href="components/modal-toast.html">Modal and toast</a>
+<p>Design</p><a href="foundations.html">Foundation tokens</a>
+</nav></aside>
+<main id="start" class="docs-main">
+<div class="docs-intro"><div class="docs-crumb">Documentation <span aria-hidden="true">/</span> Get started</div><h1>Getting started</h1>
+<p>Use Kraft Paper’s design tokens and native web components in your project.</p></div>
+<div class="docs-paths">
+<a href="#install"><strong>Install the preview</strong><span>Copy the CSS and run your first example.</span></a>
+<a href="catalog.html"><strong>Browse components</strong><span>Try form controls, navigation, and overlays.</span></a>
+</div>
+<section id="install"><h2>Installation</h2>
+<p>Clone the repository from GitHub to get the foundations, primitives, and components:</p>
+<div class="docs-code">
+<div class="docs-code-bar"><span>Terminal</span><button type="button" data-copy hidden>Copy</button></div>
+<pre><code>git clone https://github.com/open-courier/kraft-paper-ui.git</code></pre>
+</div>
+<p>Then include the stylesheets and optional helper script in your HTML:</p>
+<div class="docs-code">
+<div class="docs-code-bar"><span>HTML</span><button type="button" data-copy hidden>Copy</button></div>
+<pre><code>&lt;link rel="stylesheet" href="foundations/foundations.css"&gt;
+&lt;link rel="stylesheet" href="web/primitives.css"&gt;
+&lt;link rel="stylesheet" href="web/components.css"&gt;
+&lt;script src="web/components.js" defer&gt;&lt;/script&gt;</code></pre>
+</div>
+<p><a href="quickstart.html" class="kp-link">Run the quickstart →</a></p>
+</section>
+<section id="implementation"><h2>Implement a component</h2>
+<ol>
+<li>Choose the example in the catalog. Check its matching Figma node and open cases in the coverage matrix.</li>
+<li>Use native markup with visible input labels and accessible names on icon buttons. Load foundation styles before primitive styles. Load <code>components.css</code> last for catalog examples.</li>
+<li>Use <code>primitives.js</code> for managed async actions, field feedback, or mixed checkbox groups. Use <code>components.js</code> for catalog interactions such as pagination. Keep app data, localization, and persistence in your app.</li>
+<li>Verify focus, errors, layout, and announcements in your host. The examples use local font availability.</li>
+</ol>
+<p><a href="index.html">Try the full form</a> · <a href="../docs/m2/web.md">Read the primitive integration notes</a></p>
+</section>
+<section id="structure"><h2>Project structure</h2>
+<div class="cards">
+<div class="card"><h3><code>foundations/</code></h3><p>Generated CSS and JSON tokens for color, type, and geometry. JSON retains source metadata and supports other platforms.</p></div>
+<div class="card"><h3><code>web/</code></h3><p>Primitive and component styles, optional browser helpers, runnable examples, and this guide.</p></div>
+<div class="card"><h3><code>docs/</code></h3><p>Component specifications, Figma source IDs, coverage, architectural decisions, and acceptance cases.</p></div>
+<div class="card"><h3><code>scripts/</code> and <code>tests/</code></h3><p>Foundation generation, browser checks, and behavior tests. Consumers can use the generated files directly.</p></div>
+</div></section>
+<section id="coverage"><h2>Coverage and release status</h2>
+<p>The catalog has examples from 22 of 23 Figma categories. The coverage matrix lists source nodes and outstanding variants, including date ranges and grouped actions. This guide documents the current local-copy workflow. Package name, license, and distribution are pending.</p>
+<p><a href="../docs/m3.md">Read the coverage matrix</a> · <a href="../docs/roadmap.md">See the roadmap</a></p>
+</section>
+</main><aside class="docs-outline"><nav aria-label="On this page"><p>On this page</p><a href="#install">Installation</a><a href="#implementation">Implement a component</a><a href="#structure">Project structure</a><a href="#coverage">Coverage and release status</a></nav></aside></div>
+<script src="docs.js" defer></script>
+</html>
