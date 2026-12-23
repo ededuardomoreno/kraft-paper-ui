@@ -2,7 +2,7 @@
 
 A warm, tactile open-source design system and React component library.
 
-- **Docs**: https://kraft-paper-ui.vercel.app
+- **Docs**: https://kraftpaper.dev
 - **npm**: https://www.npmjs.com/package/kraft-paper-ui
 - **License**: MIT
 
