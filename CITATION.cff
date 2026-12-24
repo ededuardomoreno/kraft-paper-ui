@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Kraft Paper UI, please cite this software."
+title: "Kraft Paper UI"
+type: software
+authors:
+  - family-names: Moreno
+    given-names: Eduardo
+    orcid: "https://orcid.org/0009-0007-5980-0677"
+version: "0.2.0"
+date-released: 2026-12-23
+url: "https://kraftpaper.dev"
+repository-code: "https://github.com/ededuardomoreno/kraft-paper-ui"
+license: MIT
