@@ -7,6 +7,7 @@ authors:
     given-names: Eduardo
     orcid: "https://orcid.org/0009-0007-5980-0677"
 version: "0.2.0"
+doi: "10.5281/zenodo.25610699"
 date-released: 2026-12-23
 url: "https://kraftpaper.dev"
 repository-code: "https://github.com/ededuardomoreno/kraft-paper-ui"
